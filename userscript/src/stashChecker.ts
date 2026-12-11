@@ -581,6 +581,19 @@ export async function runStashChecker() {
             check(Target.Performer, "a.b-username > div.g-user-name", {observe: true});
             break;
         }
+        case "tiktok.com":
+        case "www.tiktok.com":
+        case "m.tiktok.com": {
+            check(Target.Performer, "h2[data-e2e='user-title']", {
+                observe: true,
+                urlSelector: _ => currentSite().substringBefore("?")
+            });
+            check(Target.Performer, "a[href^='/@']:not([href*='/video/'])", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            break;
+        }
         case "fansly.com": {
             check(Target.Performer, "a.username-wrapper > div > span.display-name", {
                 observe: true,
