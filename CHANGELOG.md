@@ -1,6 +1,8 @@
 
 ## [WIP]
 
+- Add TikTok performer support
+
 ## [1.2.4]
 
 - Add IMDB
