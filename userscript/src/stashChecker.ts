@@ -840,6 +840,37 @@ export async function runStashChecker() {
 			}
 			break;
 		}
+        case "futilestruggles.com":
+        case "www.futilestruggles.com": {
+            // Normalize to the URL format linked throughout the site, e.g. "/trial/gallery.php?id=2694&type=vids"
+            let sceneUrl = (url: string | undefined) => {
+                let id = url?.match(/\/gallery\.php\?(?:.*&)?id=(\d+)/)?.[1]
+                return id ? `https://www.futilestruggles.com/trial/gallery.php?id=${id}&type=vids` : undefined
+            }
+            let performerUrl = (url: string | undefined) => {
+                let id = url?.match(/\/sets\.php\?(?:.*&)?id=(\d+)/)?.[1]
+                return id ? `https://www.futilestruggles.com/trial/sets.php?id=${id}` : undefined
+            }
+            if (window.location.pathname.endsWith("/gallery.php")) {
+                check(Target.Scene, "div.title_bar > span", {
+                    urlSelector: _ => sceneUrl(currentSite())
+                });
+            } else if (window.location.pathname.endsWith("/sets.php")) {
+                check(Target.Performer, "div.title_bar > span.title_bar_hilite", {
+                    urlSelector: _ => performerUrl(currentSite())
+                });
+            }
+            // Update cards on the front page, search results, performer pages and related scenes
+            check(Target.Scene, "div.update_details > a[href*='gallery.php?id=']:not(:has(img))", {
+                observe: true,
+                urlSelector: e => sceneUrl(closestUrl(e))
+            });
+            check(Target.Performer, "span.update_models > a[href*='sets.php?id=']", {
+                observe: true,
+                urlSelector: e => performerUrl(closestUrl(e))
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
