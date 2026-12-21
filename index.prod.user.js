@@ -82,6 +82,51 @@
 // @match *://www.sensuallove.xxx/*
 // @match *://www.ultrafilms.xxx/*
 // @match *://www.wowgirlsblog.com/*
+// @match *://antonproductions.com/*
+// @match *://atlguy2tie.com/*
+// @match *://authorityangels.com/*
+// @match *://bastinadoalternatives.com/*
+// @match *://bondagemischief.com/*
+// @match *://boundhotties.com/*
+// @match *://boundinblissfp.com/*
+// @match *://chicanafetish.com/*
+// @match *://damselfactory.com/*
+// @match *://dildopantvideos.info/*
+// @match *://dpstonefetarchives.com/*
+// @match *://ebonwolf.com/*
+// @match *://feetexposed.com/*
+// @match *://fetishpros.com/*
+// @match *://fettishvids.com/*
+// @match *://floridabound.us/*
+// @match *://gaggedgirlsvideos.com/*
+// @match *://hellfirebunnies.com/*
+// @match *://hollyrope.com/*
+// @match *://hunterslairbondage.com/*
+// @match *://impactstudiosbondage.com/*
+// @match *://ineedvioletclips.com/*
+// @match *://isimovideo.com/*
+// @match *://lilmissy.uk/*
+// @match *://lvgvideostore.com/*
+// @match *://nabher.com/*
+// @match *://naughtyties.com/*
+// @match *://onebarprison.com/*
+// @match *://phoenixstacy.com/*
+// @match *://rachaelbelle.com/*
+// @match *://ropexpert.com/*
+// @match *://ropexpertvideos.com/*
+// @match *://shbvisions.com/*
+// @match *://shinybound.com/*
+// @match *://shinysboundsluts.com/*
+// @match *://shinysvice.com/*
+// @match *://summerisbound.com/*
+// @match *://switchkitchen.tv/*
+// @match *://terrastemptations.com/*
+// @match *://thesensitivespot.com/*
+// @match *://tickleclip.com/*
+// @match *://tiedcuffed.com/*
+// @match *://tiedtalesbondage.com/*
+// @match *://tinyguyclips.com/*
+// @match *://txfetishlegends.com/*
 // @connect localhost
 // @connect *
 // @downloadURL https://github.com/timo95/stash-checker/releases/latest/download/index.prod.user.js
@@ -4658,6 +4703,31 @@
                 break;
               }
 
+             case "network:paysitemanager":
+              {
+                let path = window.location.pathname;
+                if (path.startsWith("/updates/")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "h1", {
+                  urlSelector: _ => currentSite().substringBefore("?")
+                }); else if (path.startsWith("/models/")) if (document.querySelector(".modelBioInfo > h1")) (0, 
+                _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, ".modelBioInfo > h1", {
+                  urlSelector: _ => currentSite().substringBefore("?"),
+                  nameSelector: e => document.querySelector(".modelBioPic img")?.getAttribute("alt") ?? (0, 
+                  _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)
+                }); else (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, ".modelArea .videoArea > .subTitle", {
+                  urlSelector: _ => currentSite().substringBefore("?"),
+                  nameSelector: e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.replace(/ videos$/i, "")
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ":is(.videoBlock, .videoBlock-sm) h3 > a[href*='/updates/']", {
+                  observe: true,
+                  urlSelector: e => closestUrl(e)?.substringBefore("?")
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, ":is(.videoBlock, .videoBlock-sm) .modelName > a[href*='/models/'], .modelBlock h3 > a[href*='/models/'], div.models li > a[href*='/models/']", {
+                  observe: true,
+                  urlSelector: e => closestUrl(e)?.substringBefore("?")
+                });
+                break;
+              }
+
              default:
               console.warn("No configuration for website found.");
               break;
@@ -6702,7 +6772,7 @@
       };
     },
     666(module) {
-      module.exports = JSON.parse('{"metart":["www.alsscan.com","www.domai.com","www.eroticbeauty.com","www.errotica-archives.com","www.eternaldesire.com","www.goddessnudes.com","www.lovehairy.com","www.metart.com","www.metartx.com","www.rylskyart.com","www.sexart.com","www.straplez.com","www.thelifeerotic.com","www.vivthomas.com"],"vixen":["www.blacked.com","www.blackedraw.com","www.deeper.com","www.milfy.com","www.slayed.com","www.tushy.com","www.tushyraw.com","www.vixen.com","www.wifey.com"],"wow":["www.18onlygirlsblog.com","www.angelslove.xxx","www.sensuallove.xxx","www.ultrafilms.xxx","www.wowgirlsblog.com"]}');
+      module.exports = JSON.parse('{"metart":["www.alsscan.com","www.domai.com","www.eroticbeauty.com","www.errotica-archives.com","www.eternaldesire.com","www.goddessnudes.com","www.lovehairy.com","www.metart.com","www.metartx.com","www.rylskyart.com","www.sexart.com","www.straplez.com","www.thelifeerotic.com","www.vivthomas.com"],"vixen":["www.blacked.com","www.blackedraw.com","www.deeper.com","www.milfy.com","www.slayed.com","www.tushy.com","www.tushyraw.com","www.vixen.com","www.wifey.com"],"wow":["www.18onlygirlsblog.com","www.angelslove.xxx","www.sensuallove.xxx","www.ultrafilms.xxx","www.wowgirlsblog.com"],"paysitemanager":["antonproductions.com","atlguy2tie.com","authorityangels.com","bastinadoalternatives.com","bondagemischief.com","boundhotties.com","boundinblissfp.com","chicanafetish.com","damselfactory.com","dildopantvideos.info","dpstonefetarchives.com","ebonwolf.com","feetexposed.com","fetishpros.com","fettishvids.com","floridabound.us","gaggedgirlsvideos.com","hellfirebunnies.com","hollyrope.com","hunterslairbondage.com","impactstudiosbondage.com","ineedvioletclips.com","isimovideo.com","lilmissy.uk","lvgvideostore.com","nabher.com","naughtyties.com","onebarprison.com","phoenixstacy.com","rachaelbelle.com","ropexpert.com","ropexpertvideos.com","shbvisions.com","shinybound.com","shinysboundsluts.com","shinysvice.com","summerisbound.com","switchkitchen.tv","terrastemptations.com","thesensitivespot.com","tickleclip.com","tiedcuffed.com","tiedtalesbondage.com","tinyguyclips.com","txfetishlegends.com"]}');
     }
   };
   var __webpack_module_cache__ = {};
