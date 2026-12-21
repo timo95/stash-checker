@@ -127,6 +127,186 @@
 // @match *://tiedtalesbondage.com/*
 // @match *://tinyguyclips.com/*
 // @match *://txfetishlegends.com/*
+// @match *://4tomiko.com/*
+// @match *://www.4tomiko.com/*
+// @match *://ajmarion.com/*
+// @match *://www.ajmarion.com/*
+// @match *://amimercury.com/*
+// @match *://www.amimercury.com/*
+// @match *://annisbondage.com/*
+// @match *://www.annisbondage.com/*
+// @match *://antonproductions.net/*
+// @match *://www.antonproductions.net/*
+// @match *://asslegsthighsandties.com/*
+// @match *://www.asslegsthighsandties.com/*
+// @match *://bondageagency.com/*
+// @match *://www.bondageagency.com/*
+// @match *://bondagebymch.com/*
+// @match *://www.bondagebymch.com/*
+// @match *://bondagecrossdresser.com/*
+// @match *://www.bondagecrossdresser.com/*
+// @match *://bondagedivas.com/*
+// @match *://www.bondagedivas.com/*
+// @match *://boundguys.com/*
+// @match *://www.boundguys.com/*
+// @match *://boundinthemidwest.com/*
+// @match *://www.boundinthemidwest.com/*
+// @match *://brendasbound.com/*
+// @match *://www.brendasbound.com/*
+// @match *://captivechrissymarie.com/*
+// @match *://www.captivechrissymarie.com/*
+// @match *://capturedcrimefighters.com/*
+// @match *://www.capturedcrimefighters.com/*
+// @match *://carissadumond.com/*
+// @match *://www.carissadumond.com/*
+// @match *://caroline-pierce.com/*
+// @match *://www.caroline-pierce.com/*
+// @match *://catherinesterling.com/*
+// @match *://www.catherinesterling.com/*
+// @match *://chrissinalovegag.com/*
+// @match *://www.chrissinalovegag.com/*
+// @match *://christinacarter.com/*
+// @match *://www.christinacarter.com/*
+// @match *://christinasapphire.com/*
+// @match *://www.christinasapphire.com/*
+// @match *://chromebound.com/*
+// @match *://www.chromebound.com/*
+// @match *://cinchedandsecured.com/*
+// @match *://www.cinchedandsecured.com/*
+// @match *://clubsinful.com/*
+// @match *://www.clubsinful.com/*
+// @match *://collegecaptures.com/*
+// @match *://www.collegecaptures.com/*
+// @match *://coyotebondage.com/*
+// @match *://www.coyotebondage.com/*
+// @match *://cuffkeybondage.com/*
+// @match *://www.cuffkeybondage.com/*
+// @match *://darla-crane.com/*
+// @match *://www.darla-crane.com/*
+// @match *://desperatepleasures.com/*
+// @match *://www.desperatepleasures.com/*
+// @match *://dgbondage.com/*
+// @match *://www.dgbondage.com/*
+// @match *://didtown.com/*
+// @match *://www.didtown.com/*
+// @match *://dizdat.com/*
+// @match *://www.dizdat.com/*
+// @match *://dpstonefetish.com/*
+// @match *://www.dpstonefetish.com/*
+// @match *://ericarossbound.com/*
+// @match *://www.ericarossbound.com/*
+// @match *://escapevideos.com/*
+// @match *://www.escapevideos.com/*
+// @match *://faythonfire.com/*
+// @match *://www.faythonfire.com/*
+// @match *://gialove.com/*
+// @match *://www.gialove.com/*
+// @match *://ginaraemichaels.com/*
+// @match *://www.ginaraemichaels.com/*
+// @match *://gndbondage.com/*
+// @match *://www.gndbondage.com/*
+// @match *://goldieblairxxx.com/*
+// @match *://www.goldieblairxxx.com/*
+// @match *://gtszone.com/*
+// @match *://www.gtszone.com/*
+// @match *://hosednhelpless.com/*
+// @match *://www.hosednhelpless.com/*
+// @match *://hotfattygirl.com/*
+// @match *://www.hotfattygirl.com/*
+// @match *://ivanboulder.com/*
+// @match *://www.ivanboulder.com/*
+// @match *://izzabellarobbins.com/*
+// @match *://www.izzabellarobbins.com/*
+// @match *://jackiebound.com/*
+// @match *://www.jackiebound.com/*
+// @match *://jennsteelexxx.com/*
+// @match *://www.jennsteelexxx.com/*
+// @match *://jimhunterslair.com/*
+// @match *://www.jimhunterslair.com/*
+// @match *://joycealexander.net/*
+// @match *://www.joycealexander.net/*
+// @match *://knotrightties.com/*
+// @match *://www.knotrightties.com/*
+// @match *://ladyoclips.com/*
+// @match *://www.ladyoclips.com/*
+// @match *://laurenkiley.com/*
+// @match *://www.laurenkiley.com/*
+// @match *://leagueofamazingwomen.com/*
+// @match *://www.leagueofamazingwomen.com/*
+// @match *://leggybondage.com/*
+// @match *://www.leggybondage.com/*
+// @match *://lewrubens.com/*
+// @match *://www.lewrubens.com/*
+// @match *://lisaharlotte.com/*
+// @match *://www.lisaharlotte.com/*
+// @match *://lovebondagettes.com/*
+// @match *://www.lovebondagettes.com/*
+// @match *://lovelyhell.com/*
+// @match *://www.lovelyhell.com/*
+// @match *://lynnwinters.com/*
+// @match *://www.lynnwinters.com/*
+// @match *://maidensinmayhem.com/*
+// @match *://www.maidensinmayhem.com/*
+// @match *://milfgigi.com/*
+// @match *://www.milfgigi.com/*
+// @match *://missvictoriaransom.com/*
+// @match *://www.missvictoriaransom.com/*
+// @match *://misswhitneymorgan.com/*
+// @match *://www.misswhitneymorgan.com/*
+// @match *://mistresslunablack.com/*
+// @match *://www.mistresslunablack.com/*
+// @match *://myprettyfeet8.com/*
+// @match *://www.myprettyfeet8.com/*
+// @match *://naughtynina.net/*
+// @match *://www.naughtynina.net/*
+// @match *://nyxonsbondagefiles.com/*
+// @match *://www.nyxonsbondagefiles.com/*
+// @match *://officeperils.com/*
+// @match *://www.officeperils.com/*
+// @match *://oldschoolbondage.com/*
+// @match *://www.oldschoolbondage.com/*
+// @match *://rope-bondage.com/*
+// @match *://www.rope-bondage.com/*
+// @match *://ropemarked.com/*
+// @match *://www.ropemarked.com/*
+// @match *://roxierae.com/*
+// @match *://www.roxierae.com/*
+// @match *://salenakent.com/*
+// @match *://www.salenakent.com/*
+// @match *://sandrasilvers.com/*
+// @match *://www.sandrasilvers.com/*
+// @match *://sashastarxxx.com/*
+// @match *://www.sashastarxxx.com/*
+// @match *://sereneisley.com/*
+// @match *://www.sereneisley.com/*
+// @match *://sexiravenrae.com/*
+// @match *://www.sexiravenrae.com/*
+// @match *://southbounderotica.net/*
+// @match *://www.southbounderotica.net/*
+// @match *://stellalibertyvideos.com/*
+// @match *://www.stellalibertyvideos.com/*
+// @match *://super-becca.com/*
+// @match *://www.super-becca.com/*
+// @match *://sydneyscreams4u.com/*
+// @match *://www.sydneyscreams4u.com/*
+// @match *://texastied.com/*
+// @match *://www.texastied.com/*
+// @match *://thatmissquin24.com/*
+// @match *://www.thatmissquin24.com/*
+// @match *://theknottydiary.com/*
+// @match *://www.theknottydiary.com/*
+// @match *://tiedinheels.com/*
+// @match *://www.tiedinheels.com/*
+// @match *://toon-man.com/*
+// @match *://www.toon-man.com/*
+// @match *://tucsontied.com/*
+// @match *://www.tucsontied.com/*
+// @match *://wmwfetishfun.com/*
+// @match *://www.wmwfetishfun.com/*
+// @match *://woofbound.com/*
+// @match *://www.woofbound.com/*
+// @match *://zonahbellum.net/*
+// @match *://www.zonahbellum.net/*
 // @connect localhost
 // @connect *
 // @downloadURL https://github.com/timo95/stash-checker/releases/latest/download/index.prod.user.js
@@ -4728,6 +4908,25 @@
                 break;
               }
 
+             case "network:xsiteability":
+              {
+                let sceneUrl = url => {
+                  let id = url?.match(/\/new-set\.php\?(?:.*&)?setid=(\d+)/)?.[1];
+                  return id ? `${window.location.origin}/x-new/new-set.php?setid=${id}` : void 0;
+                };
+                let sceneTitle = e => (0, _utils__WEBPACK_IMPORTED_MODULE_2__.ou)(e)?.replace(/\\(['"\\])/g, "$1");
+                if (window.location.pathname.endsWith("/new-set.php")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".container > .row-fluid > .span12 > h3", {
+                  urlSelector: _ => sceneUrl(currentSite()),
+                  titleSelector: sceneTitle
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a[href*='new-set.php?setid='] > .album-block > :is(h3, h4)", {
+                  observe: true,
+                  urlSelector: e => sceneUrl(closestUrl(e)),
+                  titleSelector: sceneTitle
+                });
+                break;
+              }
+
              default:
               console.warn("No configuration for website found.");
               break;
@@ -6772,7 +6971,7 @@
       };
     },
     666(module) {
-      module.exports = JSON.parse('{"metart":["www.alsscan.com","www.domai.com","www.eroticbeauty.com","www.errotica-archives.com","www.eternaldesire.com","www.goddessnudes.com","www.lovehairy.com","www.metart.com","www.metartx.com","www.rylskyart.com","www.sexart.com","www.straplez.com","www.thelifeerotic.com","www.vivthomas.com"],"vixen":["www.blacked.com","www.blackedraw.com","www.deeper.com","www.milfy.com","www.slayed.com","www.tushy.com","www.tushyraw.com","www.vixen.com","www.wifey.com"],"wow":["www.18onlygirlsblog.com","www.angelslove.xxx","www.sensuallove.xxx","www.ultrafilms.xxx","www.wowgirlsblog.com"],"paysitemanager":["antonproductions.com","atlguy2tie.com","authorityangels.com","bastinadoalternatives.com","bondagemischief.com","boundhotties.com","boundinblissfp.com","chicanafetish.com","damselfactory.com","dildopantvideos.info","dpstonefetarchives.com","ebonwolf.com","feetexposed.com","fetishpros.com","fettishvids.com","floridabound.us","gaggedgirlsvideos.com","hellfirebunnies.com","hollyrope.com","hunterslairbondage.com","impactstudiosbondage.com","ineedvioletclips.com","isimovideo.com","lilmissy.uk","lvgvideostore.com","nabher.com","naughtyties.com","onebarprison.com","phoenixstacy.com","rachaelbelle.com","ropexpert.com","ropexpertvideos.com","shbvisions.com","shinybound.com","shinysboundsluts.com","shinysvice.com","summerisbound.com","switchkitchen.tv","terrastemptations.com","thesensitivespot.com","tickleclip.com","tiedcuffed.com","tiedtalesbondage.com","tinyguyclips.com","txfetishlegends.com"]}');
+      module.exports = JSON.parse('{"metart":["www.alsscan.com","www.domai.com","www.eroticbeauty.com","www.errotica-archives.com","www.eternaldesire.com","www.goddessnudes.com","www.lovehairy.com","www.metart.com","www.metartx.com","www.rylskyart.com","www.sexart.com","www.straplez.com","www.thelifeerotic.com","www.vivthomas.com"],"vixen":["www.blacked.com","www.blackedraw.com","www.deeper.com","www.milfy.com","www.slayed.com","www.tushy.com","www.tushyraw.com","www.vixen.com","www.wifey.com"],"wow":["www.18onlygirlsblog.com","www.angelslove.xxx","www.sensuallove.xxx","www.ultrafilms.xxx","www.wowgirlsblog.com"],"paysitemanager":["antonproductions.com","atlguy2tie.com","authorityangels.com","bastinadoalternatives.com","bondagemischief.com","boundhotties.com","boundinblissfp.com","chicanafetish.com","damselfactory.com","dildopantvideos.info","dpstonefetarchives.com","ebonwolf.com","feetexposed.com","fetishpros.com","fettishvids.com","floridabound.us","gaggedgirlsvideos.com","hellfirebunnies.com","hollyrope.com","hunterslairbondage.com","impactstudiosbondage.com","ineedvioletclips.com","isimovideo.com","lilmissy.uk","lvgvideostore.com","nabher.com","naughtyties.com","onebarprison.com","phoenixstacy.com","rachaelbelle.com","ropexpert.com","ropexpertvideos.com","shbvisions.com","shinybound.com","shinysboundsluts.com","shinysvice.com","summerisbound.com","switchkitchen.tv","terrastemptations.com","thesensitivespot.com","tickleclip.com","tiedcuffed.com","tiedtalesbondage.com","tinyguyclips.com","txfetishlegends.com"],"xsiteability":["4tomiko.com","www.4tomiko.com","ajmarion.com","www.ajmarion.com","amimercury.com","www.amimercury.com","annisbondage.com","www.annisbondage.com","antonproductions.net","www.antonproductions.net","asslegsthighsandties.com","www.asslegsthighsandties.com","bondageagency.com","www.bondageagency.com","bondagebymch.com","www.bondagebymch.com","bondagecrossdresser.com","www.bondagecrossdresser.com","bondagedivas.com","www.bondagedivas.com","boundguys.com","www.boundguys.com","boundinthemidwest.com","www.boundinthemidwest.com","brendasbound.com","www.brendasbound.com","captivechrissymarie.com","www.captivechrissymarie.com","capturedcrimefighters.com","www.capturedcrimefighters.com","carissadumond.com","www.carissadumond.com","caroline-pierce.com","www.caroline-pierce.com","catherinesterling.com","www.catherinesterling.com","chrissinalovegag.com","www.chrissinalovegag.com","christinacarter.com","www.christinacarter.com","christinasapphire.com","www.christinasapphire.com","chromebound.com","www.chromebound.com","cinchedandsecured.com","www.cinchedandsecured.com","clubsinful.com","www.clubsinful.com","collegecaptures.com","www.collegecaptures.com","coyotebondage.com","www.coyotebondage.com","cuffkeybondage.com","www.cuffkeybondage.com","darla-crane.com","www.darla-crane.com","desperatepleasures.com","www.desperatepleasures.com","dgbondage.com","www.dgbondage.com","didtown.com","www.didtown.com","dizdat.com","www.dizdat.com","dpstonefetish.com","www.dpstonefetish.com","ericarossbound.com","www.ericarossbound.com","escapevideos.com","www.escapevideos.com","faythonfire.com","www.faythonfire.com","gialove.com","www.gialove.com","ginaraemichaels.com","www.ginaraemichaels.com","gndbondage.com","www.gndbondage.com","goldieblairxxx.com","www.goldieblairxxx.com","gtszone.com","www.gtszone.com","hosednhelpless.com","www.hosednhelpless.com","hotfattygirl.com","www.hotfattygirl.com","ivanboulder.com","www.ivanboulder.com","izzabellarobbins.com","www.izzabellarobbins.com","jackiebound.com","www.jackiebound.com","jennsteelexxx.com","www.jennsteelexxx.com","jimhunterslair.com","www.jimhunterslair.com","joycealexander.net","www.joycealexander.net","knotrightties.com","www.knotrightties.com","ladyoclips.com","www.ladyoclips.com","laurenkiley.com","www.laurenkiley.com","leagueofamazingwomen.com","www.leagueofamazingwomen.com","leggybondage.com","www.leggybondage.com","lewrubens.com","www.lewrubens.com","lisaharlotte.com","www.lisaharlotte.com","lovebondagettes.com","www.lovebondagettes.com","lovelyhell.com","www.lovelyhell.com","lynnwinters.com","www.lynnwinters.com","maidensinmayhem.com","www.maidensinmayhem.com","milfgigi.com","www.milfgigi.com","missvictoriaransom.com","www.missvictoriaransom.com","misswhitneymorgan.com","www.misswhitneymorgan.com","mistresslunablack.com","www.mistresslunablack.com","myprettyfeet8.com","www.myprettyfeet8.com","naughtynina.net","www.naughtynina.net","nyxonsbondagefiles.com","www.nyxonsbondagefiles.com","officeperils.com","www.officeperils.com","oldschoolbondage.com","www.oldschoolbondage.com","rope-bondage.com","www.rope-bondage.com","ropemarked.com","www.ropemarked.com","roxierae.com","www.roxierae.com","salenakent.com","www.salenakent.com","sandrasilvers.com","www.sandrasilvers.com","sashastarxxx.com","www.sashastarxxx.com","sereneisley.com","www.sereneisley.com","sexiravenrae.com","www.sexiravenrae.com","southbounderotica.net","www.southbounderotica.net","stellalibertyvideos.com","www.stellalibertyvideos.com","super-becca.com","www.super-becca.com","sydneyscreams4u.com","www.sydneyscreams4u.com","texastied.com","www.texastied.com","thatmissquin24.com","www.thatmissquin24.com","theknottydiary.com","www.theknottydiary.com","tiedinheels.com","www.tiedinheels.com","toon-man.com","www.toon-man.com","tucsontied.com","www.tucsontied.com","wmwfetishfun.com","www.wmwfetishfun.com","woofbound.com","www.woofbound.com","zonahbellum.net","www.zonahbellum.net"]}');
     }
   };
   var __webpack_module_cache__ = {};
