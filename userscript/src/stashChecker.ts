@@ -892,6 +892,28 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "network:xsiteability": {
+            // Scene links may carry an extra "&user=<site>" parameter. Normalize to "/x-new/new-set.php?setid=<id>"
+            let sceneUrl = (url: string | undefined) => {
+                let id = url?.match(/\/new-set\.php\?(?:.*&)?setid=(\d+)/)?.[1]
+                return id ? `${window.location.origin}/x-new/new-set.php?setid=${id}` : undefined
+            }
+            // Some sites show quotes with stray backslashes, e.g. "Jolie\'s Strappado"
+            let sceneTitle = (e: Element) => firstText(e)?.replace(/\\(['"\\])/g, "$1")
+            if (window.location.pathname.endsWith("/new-set.php")) {
+                check(Target.Scene, ".container > .row-fluid > .span12 > h3", {
+                    urlSelector: _ => sceneUrl(currentSite()),
+                    titleSelector: sceneTitle
+                });
+            }
+            // Scene cards on the home page, grid and list views and search results
+            check(Target.Scene, "a[href*='new-set.php?setid='] > .album-block > :is(h3, h4)", {
+                observe: true,
+                urlSelector: e => sceneUrl(closestUrl(e)),
+                titleSelector: sceneTitle
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
