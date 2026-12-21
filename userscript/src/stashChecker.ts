@@ -860,6 +860,38 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "network:paysitemanager": {
+            let path = window.location.pathname
+            if (path.startsWith("/updates/")) {
+                check(Target.Scene, "h1", {
+                    urlSelector: _ => currentSite().substringBefore('?')
+                });
+            } else if (path.startsWith("/models/")) {
+                // Some sites show a bio with the name, others only a "<name> videos" heading
+                if (document.querySelector(".modelBioInfo > h1")) {
+                    check(Target.Performer, ".modelBioInfo > h1", {
+                        urlSelector: _ => currentSite().substringBefore('?'),
+                        nameSelector: e => document.querySelector(".modelBioPic img")?.getAttribute("alt") ?? firstText(e)
+                    });
+                } else {
+                    check(Target.Performer, ".modelArea .videoArea > .subTitle", {
+                        urlSelector: _ => currentSite().substringBefore('?'),
+                        nameSelector: e => firstText(e)?.replace(/ videos$/i, "")
+                    });
+                }
+            }
+            // Scene cards on the front page, update lists, search results, performer and scene pages
+            check(Target.Scene, ":is(.videoBlock, .videoBlock-sm) h3 > a[href*='/updates/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore('?')
+            });
+            // Performer links on scene cards, performer cards and scene pages
+            check(Target.Performer, ":is(.videoBlock, .videoBlock-sm) .modelName > a[href*='/models/'], .modelBlock h3 > a[href*='/models/'], div.models li > a[href*='/models/']", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore('?')
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
