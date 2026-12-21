@@ -1,6 +1,8 @@
 
 ## [WIP]
 
+- Add Futile Struggles
+
 ## [1.2.4]
 
 - Add IMDB
