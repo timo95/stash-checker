@@ -3738,6 +3738,7 @@
           var _utils__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(185);
           var _settings_menu__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(513);
           var _util_stringUtils__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(583);
+          var _networks_json__WEBPACK_IMPORTED_MODULE_5__ = __webpack_require__(666);
           var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _check__WEBPACK_IMPORTED_MODULE_0__, _settings_menu__WEBPACK_IMPORTED_MODULE_3__ ]);
           [_check__WEBPACK_IMPORTED_MODULE_0__, _settings_menu__WEBPACK_IMPORTED_MODULE_3__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
           async function runStashChecker() {
@@ -3749,7 +3750,9 @@
             let currentSite = () => window.location.href;
             let closestUrl = e => e.closest("a")?.href;
             let directChildTextNode = e => Array.from(e?.childNodes ?? []).find((n => n.isText() && !n.textContent?.isBlank()));
-            switch (window.location.host) {
+            let host = window.location.host;
+            let network = Object.entries(_networks_json__WEBPACK_IMPORTED_MODULE_5__).find((([_, hosts]) => hosts.includes(host)))?.[0];
+            switch (network ? `network:${network}` : host) {
              case "www.iwara.tv":
               {
                 let codeRegex = /(?<=video\/)([a-zA-Z0-9]+)(?=\/|$)/;
@@ -4384,15 +4387,7 @@
               });
               break;
 
-             case "www.slayed.com":
-             case "www.blacked.com":
-             case "www.tushy.com":
-             case "www.vixen.com":
-             case "www.blackedraw.com":
-             case "www.tushyraw.com":
-             case "www.deeper.com":
-             case "www.milfy.com":
-             case "www.wifey.com":
+             case "network:vixen":
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, 'a[data-test-component="TitleLink"]', {
                 observe: true
               });
@@ -4404,29 +4399,12 @@
               });
               break;
 
-             case "www.angelslove.xxx":
-             case "www.sensuallove.xxx":
-             case "www.wowgirlsblog.com":
-             case "www.ultrafilms.xxx":
-             case "www.18onlygirlsblog.com":
+             case "network:wow":
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "article a header span");
               (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href*='/actor/']");
               break;
 
-             case "www.metart.com":
-             case "www.metartx.com":
-             case "www.sexart.com":
-             case "www.vivthomas.com":
-             case "www.thelifeerotic.com":
-             case "www.straplez.com":
-             case "www.errotica-archives.com":
-             case "www.domai.com":
-             case "www.goddessnudes.com":
-             case "www.eroticbeauty.com":
-             case "www.lovehairy.com":
-             case "www.alsscan.com":
-             case "www.rylskyart.com":
-             case "www.eternaldesire.com":
+             case "network:metart":
               {
                 (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a[href*='/movie']:not(.tab):not(:has(.update-stream-card))", {
                   observe: true
@@ -6722,6 +6700,9 @@
       module.exports = {
         rE: "1.2.4"
       };
+    },
+    666(module) {
+      module.exports = JSON.parse('{"metart":["www.alsscan.com","www.domai.com","www.eroticbeauty.com","www.errotica-archives.com","www.eternaldesire.com","www.goddessnudes.com","www.lovehairy.com","www.metart.com","www.metartx.com","www.rylskyart.com","www.sexart.com","www.straplez.com","www.thelifeerotic.com","www.vivthomas.com"],"vixen":["www.blacked.com","www.blackedraw.com","www.deeper.com","www.milfy.com","www.slayed.com","www.tushy.com","www.tushyraw.com","www.vixen.com","www.wifey.com"],"wow":["www.18onlygirlsblog.com","www.angelslove.xxx","www.sensuallove.xxx","www.ultrafilms.xxx","www.wowgirlsblog.com"]}');
     }
   };
   var __webpack_module_cache__ = {};
