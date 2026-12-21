@@ -11,6 +11,7 @@
 // @match *://fansdb.xyz/*
 // @match *://fansly.com/*
 // @match *://fc2ppvdb.com/*
+// @match *://futilestruggles.com/*
 // @match *://gayeroticvideoindex.com/*
 // @match *://hobby.porn/*
 // @match *://javdb.com/*
@@ -37,6 +38,7 @@
 // @match *://www.clips4sale.com/*
 // @match *://www.data18.com/*
 // @match *://www.freeones.com/*
+// @match *://www.futilestruggles.com/*
 // @match *://www.hegre.com/*
 // @match *://www.iafd.com/*
 // @match *://www.imdb.com/*
@@ -4650,6 +4652,33 @@
                 });
               }
               break;
+
+             case "futilestruggles.com":
+             case "www.futilestruggles.com":
+              {
+                let sceneUrl = url => {
+                  let id = url?.match(/\/gallery\.php\?(?:.*&)?id=(\d+)/)?.[1];
+                  return id ? `https://www.futilestruggles.com/trial/gallery.php?id=${id}&type=vids` : void 0;
+                };
+                let performerUrl = url => {
+                  let id = url?.match(/\/sets\.php\?(?:.*&)?id=(\d+)/)?.[1];
+                  return id ? `https://www.futilestruggles.com/trial/sets.php?id=${id}` : void 0;
+                };
+                if (window.location.pathname.endsWith("/gallery.php")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "div.title_bar > span", {
+                  urlSelector: _ => sceneUrl(currentSite())
+                }); else if (window.location.pathname.endsWith("/sets.php")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "div.title_bar > span.title_bar_hilite", {
+                  urlSelector: _ => performerUrl(currentSite())
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "div.update_details > a[href*='gallery.php?id=']:not(:has(img))", {
+                  observe: true,
+                  urlSelector: e => sceneUrl(closestUrl(e))
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "span.update_models > a[href*='sets.php?id=']", {
+                  observe: true,
+                  urlSelector: e => performerUrl(closestUrl(e))
+                });
+                break;
+              }
 
              default:
               console.warn("No configuration for website found.");

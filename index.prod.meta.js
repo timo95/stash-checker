@@ -11,6 +11,7 @@
 // @match *://fansdb.xyz/*
 // @match *://fansly.com/*
 // @match *://fc2ppvdb.com/*
+// @match *://futilestruggles.com/*
 // @match *://gayeroticvideoindex.com/*
 // @match *://hobby.porn/*
 // @match *://javdb.com/*
@@ -37,6 +38,7 @@
 // @match *://www.clips4sale.com/*
 // @match *://www.data18.com/*
 // @match *://www.freeones.com/*
+// @match *://www.futilestruggles.com/*
 // @match *://www.hegre.com/*
 // @match *://www.iafd.com/*
 // @match *://www.imdb.com/*
