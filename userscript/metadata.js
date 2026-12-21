@@ -1,41 +1,8 @@
 import packageJson from "./package.json" with { type: "json" };
+import networks from "./src/networks.json" with { type: "json" };
 
-const metart = [
-    "*://www.alsscan.com/*",
-    "*://www.domai.com/*",
-    "*://www.eroticbeauty.com/*",
-    "*://www.errotica-archives.com/*",
-    "*://www.eternaldesire.com/*",
-    "*://www.goddessnudes.com/*",
-    "*://www.lovehairy.com/*",
-    "*://www.metart.com/*",
-    "*://www.metartx.com/*",
-    "*://www.rylskyart.com/*",
-    "*://www.sexart.com/*",
-    "*://www.straplez.com/*",
-    "*://www.thelifeerotic.com/*",
-    "*://www.vivthomas.com/*",
-];
-
-const vixen = [
-    "*://www.blacked.com/*",
-    "*://www.blackedraw.com/*",
-    "*://www.deeper.com/*",
-    "*://www.milfy.com/*",
-    "*://www.slayed.com/*",
-    "*://www.tushy.com/*",
-    "*://www.tushyraw.com/*",
-    "*://www.vixen.com/*",
-    "*://www.wifey.com/*",
-];
-
-const wow = [
-    "*://www.18onlygirlsblog.com/*",
-    "*://www.angelslove.xxx/*",
-    "*://www.sensuallove.xxx/*",
-    "*://www.ultrafilms.xxx/*",
-    "*://www.wowgirlsblog.com/*",
-];
+// Sites sharing a CMS are listed once in src/networks.json, which the userscript also uses to pick the site configuration.
+const networkMatches = Object.values(networks).flat().map(host => `*://${host}/*`);
 
 export default {
     name: "Stash Checker",
@@ -99,9 +66,7 @@ export default {
         "*://www.thenude.com/*",
         "*://xcity.jp/*",
         "*://xslist.org/*",
-        ...metart,
-        ...vixen,
-        ...wow,
+        ...networkMatches,
     ],
     require: [],
     grant: [
