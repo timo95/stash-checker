@@ -1,6 +1,7 @@
 
 ## [WIP]
 
+- Add PaysiteManager sites (45 sites)
 - Add Futile Struggles
 
 ## [1.2.4]
