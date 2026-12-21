@@ -3,6 +3,7 @@ import {CheckOptions, Target} from "./dataTypes";
 import {firstText} from "./utils";
 import {isSiteBlocked} from "./settings/menu";
 import {capitalized} from "./util/stringUtils";
+import networks from "./networks.json";
 
 export async function runStashChecker() {
     // Stop, if site block is configured
@@ -16,7 +17,11 @@ export async function runStashChecker() {
     let closestUrl = (e: Element) => e.closest("a")?.href
     let directChildTextNode = (e: Element | null | undefined) => Array.from(e?.childNodes ?? []).find(n => n.isText() && !n.textContent?.isBlank())
 
-    switch (window.location.host) {
+    // Sites sharing a CMS are listed in networks.json and configured together as "network:<name>"
+    let host = window.location.host
+    let network = Object.entries(networks).find(([_, hosts]) => hosts.includes(host))?.[0]
+
+    switch (network ? `network:${network}` : host) {
         case "www.iwara.tv": {
             // Video code in the URL
             let codeRegex = /(?<=video\/)([a-zA-Z0-9]+)(?=\/|$)/
@@ -582,43 +587,18 @@ export async function runStashChecker() {
             });
             break;
         }
-        case "www.slayed.com":
-        case "www.blacked.com":
-        case "www.tushy.com":
-        case "www.vixen.com":
-        case "www.blackedraw.com":
-        case "www.tushyraw.com":
-        case "www.deeper.com":
-        case "www.milfy.com":
-        case "www.wifey.com": {
+        case "network:vixen": {
             check(Target.Scene, 'a[data-test-component="TitleLink"]', {observe: true});
             check(Target.Scene, 'h1[data-test-component="VideoTitle"]', {observe: true});
             check(Target.Performer, "a[href*='/performers/']", {observe: true});
             break;
         }
-        case "www.angelslove.xxx":
-        case "www.sensuallove.xxx":
-        case "www.wowgirlsblog.com":
-        case "www.ultrafilms.xxx":
-        case "www.18onlygirlsblog.com": {
+        case "network:wow": {
             check(Target.Scene, "article a header span");
             check(Target.Performer, "a[href*='/actor/']");
             break;
         }
-        case "www.metart.com":
-        case "www.metartx.com":
-        case "www.sexart.com":
-        case "www.vivthomas.com":
-        case "www.thelifeerotic.com":
-        case "www.straplez.com":
-        case "www.errotica-archives.com":
-        case "www.domai.com":
-        case "www.goddessnudes.com":
-        case "www.eroticbeauty.com":
-        case "www.lovehairy.com":
-        case "www.alsscan.com":
-        case "www.rylskyart.com":
-        case "www.eternaldesire.com": {
+        case "network:metart": {
             check(Target.Scene, "a[href*='/movie']:not(.tab):not(:has(.update-stream-card))", {observe: true});
             check(Target.Gallery, "a[href*='/gallery/']:not(.page-button):not(:has(.update-stream-card))", {observe: true});
             check(Target.Performer, "a[href*='/model/']:not([href*='/movie']):not([href*='/gallery/']):not(.page-button):not(.tab):not(:has(.update-stream-card))", {observe: true});
