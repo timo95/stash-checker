@@ -152,11 +152,16 @@ export enum DateFormat {
 export type Selector = (e: Element) => null | undefined | string;
 
 /**
+ * Like [Selector], but may return several values. Each one is queried separately and the results are merged.
+ */
+export type MultiSelector = (e: Element) => null | undefined | string | string[];
+
+/**
  * Configure queries for an entry.
  */
 export interface CheckOptions {
     displaySelector?: (e: Element) => Node | null | undefined;
-    urlSelector?: Selector | null;
+    urlSelector?: MultiSelector | null;
     codeSelector?: Selector | null;
     stashIdSelector?: Selector | null;
     stashIdEndpoint?: string;

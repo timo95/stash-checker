@@ -153,11 +153,12 @@ async function checkElement(
     }
 
     if (urlSelector) {
-        let url = urlSelector(element)
-        if (url) {
-            url = nakedDomain(url);
-            console.debug(`URL: ${url}`);
-            await queryStash(url, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Url, customFilter, stashIdEndpoint);
+        let urls = [urlSelector(element) ?? []].flat().filter(url => url)
+        if (urls.length > 0) {
+            for (let url of new Set(urls.map(nakedDomain))) {
+                console.debug(`URL: ${url}`);
+                await queryStash(url, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Url, customFilter, stashIdEndpoint);
+            }
         } else {
             console.info(`No URL for ${target} found.`);
         }

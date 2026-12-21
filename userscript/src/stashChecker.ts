@@ -914,6 +914,55 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "network:mymembersite": {
+            // Videos and photosets live at "/<id>-<slug>", on mymember.site at "/<creator>/<id>-<slug>".
+            // Both use the same page layout. The type shows as an icon: a play icon for videos and a
+            // "content items" icon for photosets, on detail pages outside the media cards.
+            let hasIcon = (icon: string) =>
+                Array.from(document.querySelectorAll(`.mms-icon-${icon}`)).some(i => !i.closest(".mms-media-card"))
+            // Links pad the id with zeros to three digits ("/031-title"), but the page also opens without them
+            // ("/31-title") and Stash may hold either form. Search for each form: unpadded, padded to two and to three digits.
+            let contentUrls = (url: string | undefined) => {
+                let plain = url?.substringBefore("?").substringBefore("#")
+                let match = plain?.match(/^(.*\/)0*(\d+)(-[^/]+)$/)
+                if (!match) return plain
+                let [_, prefix, id, slug] = match
+                return [1, 2, 3].map(width => prefix + id.padStart(width, "0") + slug)
+            }
+            let cardLink = (e: Element) => e.closest(".mms-media-card")?.querySelector<HTMLAnchorElement>(":scope > a")?.href
+            let cardTitle = (icon: string) => `.mms-media-card:has(> a[href] .badge .mms-icon-${icon}) > a + div span:not(.mms-icon)`
+
+            // Detail pages: decide the type when the title appears, since the sites navigate without reloading
+            check(Target.Scene, ".mms-sitePage h1", {
+                observe: true,
+                urlSelector: _ => contentUrls(currentSite()),
+                displaySelector: e => hasIcon("play-filled") ? e : null
+            });
+            check(Target.Gallery, ".mms-sitePage h1", {
+                observe: true,
+                urlSelector: _ => contentUrls(currentSite()),
+                displaySelector: e => hasIcon("content-items") ? e : null
+            });
+            // Video and photoset cards on home, listing, creator and performer pages
+            check(Target.Scene, cardTitle("play-filled"), {
+                observe: true,
+                urlSelector: e => contentUrls(cardLink(e))
+            });
+            check(Target.Gallery, cardTitle("content-items"), {
+                observe: true,
+                urlSelector: e => contentUrls(cardLink(e))
+            });
+            // Performers: cards on the performer list, name links on video and photoset pages
+            check(Target.Performer, ".mms-media-card:has(> a[href*='/models/']) > a + div span:not(.mms-icon)", {
+                observe: true,
+                urlSelector: e => cardLink(e)?.substringBefore("?")
+            });
+            check(Target.Performer, "a[href*='/models/']:not(.mms-media-card a)", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
