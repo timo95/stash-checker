@@ -988,6 +988,52 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "houseofgord.com":
+        case "www.houseofgord.com": {
+            // The site navigates with Turbo, so pages can change without a reload: check the path when elements appear
+            let isScenePage = () => window.location.pathname.startsWith("/d/")
+            // "Featuring:" lists performers separated by commas, then the machines used, sometimes after " - ".
+            // Keywords follow after a line break. All of them link to "/b/<slug>".
+            let featuredPerformers = (block: Element) => {
+                let performers: Element[] = []
+                let expectPerformer = true
+                for (let node of Array.from(block.childNodes)) {
+                    if (node.nodeName === "BR") break
+                    if (node.isText()) {
+                        let text = node.textContent ?? ""
+                        if (text.includes("-")) break
+                        if (text.includes(",")) expectPerformer = true
+                    } else if (node.nodeName === "A") {
+                        if (!expectPerformer) break
+                        performers.push(node as Element)
+                        expectPerformer = false
+                    }
+                }
+                return performers
+            }
+            let isPerformer = (link: Element) => {
+                let block = link.parentElement
+                return !!block?.textContent?.trim().startsWith("Featuring:") && featuredPerformers(block).includes(link)
+            }
+
+            check(Target.Scene, "#main_content > div.text-2xl", {
+                observe: true,
+                urlSelector: _ => currentSite().substringBefore("?"),
+                displaySelector: e => isScenePage() ? e : null
+            });
+            // Scene cards: the title link, not the thumbnail or description links
+            check(Target.Scene, "a[href^='/d/']:not(:has(img, p))", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            check(Target.Performer, "a[href^='/b/']", {
+                observe: true,
+                displaySelector: e => isPerformer(e) ? e : null,
+                // names use non-breaking spaces
+                nameSelector: e => e.textContent?.replace(/\s+/g, " ").trim()
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
