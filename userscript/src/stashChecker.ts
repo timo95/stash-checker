@@ -1026,11 +1026,24 @@ export async function runStashChecker() {
                 observe: true,
                 urlSelector: e => closestUrl(e)?.substringBefore("?")
             });
+            // names use non-breaking spaces
+            let performerName = (link: Element | undefined) => link?.textContent?.replace(/\s+/g, " ").trim()
             check(Target.Performer, "a[href^='/b/']", {
                 observe: true,
                 displaySelector: e => isPerformer(e) ? e : null,
-                // names use non-breaking spaces
-                nameSelector: e => e.textContent?.replace(/\s+/g, " ").trim()
+                nameSelector: performerName
+            });
+            // Performer pages share "/b/<slug>" and their layout with tag and machine pages. On a performer's page,
+            // the "Featuring:" lines of its scenes link back to the page itself. Its heading spells names differently
+            // ("Lydia Mc Lane"), so take the name from that link ("Lydia McLane").
+            let ownPerformerLink = () => Array.from(document.querySelectorAll("#main_content a[href^='/b/']"))
+                .find(a => a.getAttribute("href") === window.location.pathname && isPerformer(a))
+            check(Target.Performer, "#main_content > div", {
+                observe: true,
+                displaySelector: e => window.location.pathname.startsWith("/b/")
+                    && /, page \d+ of \d+$/.test(e.textContent?.trim() ?? "") && ownPerformerLink() ? e : null,
+                urlSelector: _ => currentSite().substringBefore("?"),
+                nameSelector: _ => performerName(ownPerformerLink())
             });
             break;
         }
