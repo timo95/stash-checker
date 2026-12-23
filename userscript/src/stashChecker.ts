@@ -963,13 +963,16 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "closeupmall.com":
+        case "www.closeupmall.com":
         case "megamalldownloads.com":
         case "www.megamalldownloads.com": {
+            // Shops with the same Shopify theme.
             // Product links may be "/products/<slug>" or "/collections/<collection>/products/<slug>" with tracking parameters.
             // Normalize to the canonical "/products/<slug>" URL.
             let productUrl = (url: string | undefined) => {
                 let slug = url?.match(/\/products\/([^/?#]+)/)?.[1]
-                return slug ? `https://megamalldownloads.com/products/${slug}` : undefined
+                return slug ? `https://${window.location.host.replace(/^www\./, "")}/products/${slug}` : undefined
             }
             if (window.location.pathname.includes("/products/")) {
                 check(Target.Scene, "h1[itemprop='name']", {
