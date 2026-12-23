@@ -4,6 +4,7 @@
 // @version 1.2.4
 // @author timo95
 // @match *://adultanime.dbsearch.net/*
+// @match *://closeupmall.com/*
 // @match *://coomer.st/*
 // @match *://erommdtube.com/*
 // @match *://duga.jp/*
@@ -17,6 +18,7 @@
 // @match *://javdb.com/*
 // @match *://javstash.org/*
 // @match *://kemono.cr/*
+// @match *://megamalldownloads.com/*
 // @match *://members.playboyplus.com/*
 // @match *://members.puffynetwork.com/*
 // @match *://onlyfans.com/*
@@ -36,6 +38,7 @@
 // @match *://www.babepedia.com/*
 // @match *://www.brazzers.com/*
 // @match *://www.clips4sale.com/*
+// @match *://www.closeupmall.com/*
 // @match *://www.data18.com/*
 // @match *://www.freeones.com/*
 // @match *://www.futilestruggles.com/*
@@ -46,6 +49,7 @@
 // @match *://www.iwara.tv/*
 // @match *://www.javlibrary.com/*
 // @match *://www.manyvids.com/*
+// @match *://www.megamalldownloads.com/*
 // @match *://www.minnano-av.com/*
 // @match *://www.playboyplus.com/*
 // @match *://www.pornhub.com/*
@@ -5337,6 +5341,27 @@
                 (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href*='/models/']:not(.mms-media-card a)", {
                   observe: true,
                   urlSelector: e => closestUrl(e)?.substringBefore("?")
+                });
+                break;
+              }
+
+             case "closeupmall.com":
+             case "www.closeupmall.com":
+             case "megamalldownloads.com":
+             case "www.megamalldownloads.com":
+              {
+                let productUrl = url => {
+                  let slug = url?.match(/\/products\/([^/?#]+)/)?.[1];
+                  return slug ? `https://${window.location.host.replace(/^www\./, "")}/products/${slug}` : void 0;
+                };
+                if (window.location.pathname.includes("/products/")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "h1[itemprop='name']", {
+                  urlSelector: _ => productUrl(currentSite())
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a.product-grid-item[href*='/products/']", {
+                  observe: true,
+                  urlSelector: e => productUrl(closestUrl(e)),
+                  titleSelector: e => e.querySelector(":scope > p")?.textContent?.trim(),
+                  displaySelector: e => e.querySelector(":scope > p")
                 });
                 break;
               }
