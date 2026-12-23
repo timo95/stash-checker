@@ -15,6 +15,7 @@
 // @match *://futilestruggles.com/*
 // @match *://gayeroticvideoindex.com/*
 // @match *://hobby.porn/*
+// @match *://houseofgord.com/*
 // @match *://javdb.com/*
 // @match *://javstash.org/*
 // @match *://kemono.cr/*
@@ -43,6 +44,7 @@
 // @match *://www.freeones.com/*
 // @match *://www.futilestruggles.com/*
 // @match *://www.hegre.com/*
+// @match *://www.houseofgord.com/*
 // @match *://www.iafd.com/*
 // @match *://www.imdb.com/*
 // @match *://www.indexxx.com/*

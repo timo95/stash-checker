@@ -15,6 +15,7 @@
 // @match *://futilestruggles.com/*
 // @match *://gayeroticvideoindex.com/*
 // @match *://hobby.porn/*
+// @match *://houseofgord.com/*
 // @match *://javdb.com/*
 // @match *://javstash.org/*
 // @match *://kemono.cr/*
@@ -43,6 +44,7 @@
 // @match *://www.freeones.com/*
 // @match *://www.futilestruggles.com/*
 // @match *://www.hegre.com/*
+// @match *://www.houseofgord.com/*
 // @match *://www.iafd.com/*
 // @match *://www.imdb.com/*
 // @match *://www.indexxx.com/*
@@ -3387,7 +3389,7 @@
             return s.length > 0 ? s : "id:{value:-1,modifier:GREATER_THAN}";
           }
           function check(target, elementSelector, {observe = false, ...checkConfig} = {}) {
-            if (observe) (0, _observer__WEBPACK_IMPORTED_MODULE_5__.C)(elementSelector, (element => checkWithCustomRules(target, element, checkConfig)));
+            if (observe) (0, _observer__WEBPACK_IMPORTED_MODULE_5__.C2)(elementSelector, (element => checkWithCustomRules(target, element, checkConfig)));
             document.querySelectorAll(elementSelector).forEach((e => checkWithCustomRules(target, e, checkConfig)));
           }
           __webpack_async_result__();
@@ -3507,17 +3509,25 @@
           var _settings_display__WEBPACK_IMPORTED_MODULE_10__ = __webpack_require__(6);
           var _style_theme__WEBPACK_IMPORTED_MODULE_11__ = __webpack_require__(483);
           var _tooltip_tooltipElement__WEBPACK_IMPORTED_MODULE_12__ = __webpack_require__(42);
+          var _observer__WEBPACK_IMPORTED_MODULE_13__ = __webpack_require__(648);
           var __webpack_async_dependencies__ = __webpack_handle_async_dependencies__([ _settings_endpoints__WEBPACK_IMPORTED_MODULE_4__, _settings_settings__WEBPACK_IMPORTED_MODULE_5__, _settings_menu__WEBPACK_IMPORTED_MODULE_6__, _settings_general__WEBPACK_IMPORTED_MODULE_7__, _stashChecker__WEBPACK_IMPORTED_MODULE_8__, _settings_statistics__WEBPACK_IMPORTED_MODULE_9__, _settings_display__WEBPACK_IMPORTED_MODULE_10__, _style_theme__WEBPACK_IMPORTED_MODULE_11__ ]);
           [_settings_endpoints__WEBPACK_IMPORTED_MODULE_4__, _settings_settings__WEBPACK_IMPORTED_MODULE_5__, _settings_menu__WEBPACK_IMPORTED_MODULE_6__, _settings_general__WEBPACK_IMPORTED_MODULE_7__, _stashChecker__WEBPACK_IMPORTED_MODULE_8__, _settings_statistics__WEBPACK_IMPORTED_MODULE_9__, _settings_display__WEBPACK_IMPORTED_MODULE_10__, _style_theme__WEBPACK_IMPORTED_MODULE_11__] = __webpack_async_dependencies__.then ? (await __webpack_async_dependencies__)() : __webpack_async_dependencies__;
-          (async function() {
+          async function initElements() {
             await (0, _tooltip_tooltipElement__WEBPACK_IMPORTED_MODULE_12__.AA)();
             (0, _settings_settings__WEBPACK_IMPORTED_MODULE_5__.yD)();
             (0, _settings_statistics__WEBPACK_IMPORTED_MODULE_9__.S)();
             (0, _settings_general__WEBPACK_IMPORTED_MODULE_7__.W)();
             (0, _settings_display__WEBPACK_IMPORTED_MODULE_10__.s)();
-            (0, _style_theme__WEBPACK_IMPORTED_MODULE_11__.Y)();
             await (0, _settings_endpoints__WEBPACK_IMPORTED_MODULE_4__.P)();
+          }
+          (async function() {
+            await initElements();
+            (0, _style_theme__WEBPACK_IMPORTED_MODULE_11__.Y)();
             await (0, _settings_menu__WEBPACK_IMPORTED_MODULE_6__.Q)();
+            (0, _observer__WEBPACK_IMPORTED_MODULE_13__.O0)((body => {
+              body.querySelectorAll(".stashCheckerSymbol, #stashChecker-tooltipWindow, #stashChecker-settingsModal").forEach((e => e.remove()));
+              void initElements();
+            }));
             await (0, _stashChecker__WEBPACK_IMPORTED_MODULE_8__.C)();
           })();
           __webpack_async_result__();
@@ -3528,8 +3538,9 @@
     },
     648(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
-        C: () => onAddition,
-        r: () => clearObservers
+        C2: () => onAddition,
+        O0: () => onBodyReplaced,
+        rL: () => clearObservers
       });
       const observerList = [];
       function onAddition(selector, callback) {
@@ -3538,12 +3549,18 @@
           let addedElements = mutations.flatMap((m => Array.from(m.addedNodes))).filter((n => n.isElement())).map((n => n));
           addedElements.filter((e => e.matches(selector))).concat(addedElements.flatMap((e => Array.from(e.querySelectorAll(selector))))).filter((e => !e.matches(exclude) && !e.parentElement?.matches(exclude))).forEach(callback);
         }));
-        let body = document.querySelector("body");
-        observer.observe(body, {
+        observer.observe(document.documentElement, {
           childList: true,
           subtree: true
         });
         observerList.push(observer);
+      }
+      function onBodyReplaced(callback) {
+        new MutationObserver((mutations => {
+          mutations.flatMap((m => Array.from(m.addedNodes))).filter((n => n instanceof HTMLBodyElement)).forEach((body => callback(body)));
+        })).observe(document.documentElement, {
+          childList: true
+        });
       }
       function clearObservers() {
         while (observerList.length > 0) observerList.pop()?.disconnect();
@@ -4210,7 +4227,7 @@
           function closeSettingsWindow(event) {
             if (event.target === this) {
               this.style.display = "none";
-              (0, _observer__WEBPACK_IMPORTED_MODULE_0__.r)();
+              (0, _observer__WEBPACK_IMPORTED_MODULE_0__.rL)();
               (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_1__.T)();
               (0, _style_theme__WEBPACK_IMPORTED_MODULE_4__.Y)();
               void (0, _stashChecker__WEBPACK_IMPORTED_MODULE_2__.C)();
@@ -5362,6 +5379,56 @@
                   urlSelector: e => productUrl(closestUrl(e)),
                   titleSelector: e => e.querySelector(":scope > p")?.textContent?.trim(),
                   displaySelector: e => e.querySelector(":scope > p")
+                });
+                break;
+              }
+
+             case "houseofgord.com":
+             case "www.houseofgord.com":
+              {
+                let isScenePage = () => window.location.pathname.startsWith("/d/");
+                let featuredPerformers = block => {
+                  let performers = [];
+                  let expectPerformer = true;
+                  for (let node of Array.from(block.childNodes)) {
+                    if (node.nodeName === "BR") break;
+                    if (node.isText()) {
+                      let text = node.textContent ?? "";
+                      if (text.includes("-")) break;
+                      if (text.includes(",")) expectPerformer = true;
+                    } else if (node.nodeName === "A") {
+                      if (!expectPerformer) break;
+                      performers.push(node);
+                      expectPerformer = false;
+                    }
+                  }
+                  return performers;
+                };
+                let isPerformer = link => {
+                  let block = link.parentElement;
+                  return !!block?.textContent?.trim().startsWith("Featuring:") && featuredPerformers(block).includes(link);
+                };
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "#main_content > div.text-2xl", {
+                  observe: true,
+                  urlSelector: _ => currentSite().substringBefore("?"),
+                  displaySelector: e => isScenePage() ? e : null
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a[href^='/d/']:not(:has(img, p))", {
+                  observe: true,
+                  urlSelector: e => closestUrl(e)?.substringBefore("?")
+                });
+                let performerName = link => link?.textContent?.replace(/\s+/g, " ").trim();
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href^='/b/']", {
+                  observe: true,
+                  displaySelector: e => isPerformer(e) ? e : null,
+                  nameSelector: performerName
+                });
+                let ownPerformerLink = main => Array.from(main.querySelectorAll("a[href^='/b/']")).find((a => a.getAttribute("href") === window.location.pathname && isPerformer(a)));
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "#main_content", {
+                  observe: true,
+                  displaySelector: e => ownPerformerLink(e) ? Array.from(e.querySelectorAll(":scope > div")).find((div => /, page \d+ of \d+$/.test(div.textContent?.trim() ?? ""))) : null,
+                  urlSelector: _ => currentSite().substringBefore("?"),
+                  nameSelector: e => performerName(ownPerformerLink(e))
                 });
                 break;
               }
