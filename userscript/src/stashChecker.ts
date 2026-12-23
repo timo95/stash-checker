@@ -1047,6 +1047,58 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "zfx-shockwavevideo.com":
+        case "www.zfx-shockwavevideo.com": {
+            // Titles read "ZFX - Creep" (or "ZFX-Shockwave - ...") on movie pages, just "Creep" in the movie list
+            let movieTitle = (title: string | undefined) => title?.replace(/^ZFX(-Shockwave)?\s*-\s*/, "").trim()
+            if (window.location.pathname.endsWith("-movie.html")) {
+                check(Target.Scene, "body > h1", {
+                    urlSelector: _ => currentSite().substringBefore("?"),
+                    titleSelector: e => movieTitle(e.textContent ?? undefined)
+                });
+            }
+            // Movie list: each link holds a thumbnail and the title. Movie pages are named "...-bondage-movie.html",
+            // once just "...-movie.html".
+            check(Target.Scene, "a[href$='-movie.html']", {
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // Damsels and villains lists
+            check(Target.Performer, "a[href*='zfx-models/']", {
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            break;
+        }
+        case "estore.surfnetcorp.com": {
+            if (window.location.pathname.startsWith("/store/zfxproductions/")) {
+                // The ZFX store. Products are full movies ("ZFX - Creep-Full Movie", once "-Full-Movie") and clips
+                // ("ZFX - Creep Clip 03"), a few named "ZFX-Shockwave - ..." or "ZFX- ...".
+                // Links add the category ("products.cfm?fullid=<id>&id=867") and spell it "fullid" or "FullID".
+                let productUrl = (url: string | undefined) => {
+                    let id = url?.match(/[?&]fullid=([^&#]+)/i)?.[1]
+                    return id ? `https://estore.surfnetcorp.com/store/zfxproductions/products.cfm?fullid=${id}` : undefined
+                }
+                let productTitle = (title: string | null | undefined) =>
+                    title?.trim().replace(/^ZFX(-Shockwave)?\s*-\s*/, "").replace(/\s*-\s*Full[ -]Movie$/, "").trim()
+                // Product page
+                check(Target.Scene, "h1.product-info-title", {
+                    urlSelector: _ => productUrl(currentSite()),
+                    titleSelector: e => productTitle(e.textContent)
+                });
+                // Product cards in categories and best sellers. Long titles are cut off ("...") but complete in "title".
+                check(Target.Scene, ".product-card h3.product-title", {
+                    observe: true,
+                    urlSelector: e => productUrl(e.closest(".product-card")?.querySelector<HTMLAnchorElement>("a[href*='fullid=' i]")?.href),
+                    titleSelector: e => productTitle(e.getAttribute("title"))
+                });
+                // "You May Also Enjoy" cards on product pages
+                check(Target.Scene, ".cross-sell-title", {
+                    observe: true,
+                    urlSelector: e => productUrl(closestUrl(e)),
+                    titleSelector: e => productTitle(e.textContent)
+                });
+            }
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
