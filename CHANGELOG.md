@@ -1,6 +1,7 @@
 
 ## [WIP]
 
+- Add House of Gord
 - Add MyMemberSite sites (372 sites)
 - Add XSiteAbility sites (90 sites)
 - Add PaysiteManager sites (45 sites)

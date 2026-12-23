@@ -988,6 +988,65 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "houseofgord.com":
+        case "www.houseofgord.com": {
+            // The site navigates with Turbo, so pages can change without a reload: check the path when elements appear
+            let isScenePage = () => window.location.pathname.startsWith("/d/")
+            // "Featuring:" lists performers separated by commas, then the machines used, sometimes after " - ".
+            // Keywords follow after a line break. All of them link to "/b/<slug>".
+            let featuredPerformers = (block: Element) => {
+                let performers: Element[] = []
+                let expectPerformer = true
+                for (let node of Array.from(block.childNodes)) {
+                    if (node.nodeName === "BR") break
+                    if (node.isText()) {
+                        let text = node.textContent ?? ""
+                        if (text.includes("-")) break
+                        if (text.includes(",")) expectPerformer = true
+                    } else if (node.nodeName === "A") {
+                        if (!expectPerformer) break
+                        performers.push(node as Element)
+                        expectPerformer = false
+                    }
+                }
+                return performers
+            }
+            let isPerformer = (link: Element) => {
+                let block = link.parentElement
+                return !!block?.textContent?.trim().startsWith("Featuring:") && featuredPerformers(block).includes(link)
+            }
+
+            check(Target.Scene, "#main_content > div.text-2xl", {
+                observe: true,
+                urlSelector: _ => currentSite().substringBefore("?"),
+                displaySelector: e => isScenePage() ? e : null
+            });
+            // Scene cards: the title link, not the thumbnail or description links
+            check(Target.Scene, "a[href^='/d/']:not(:has(img, p))", {
+                observe: true,
+                urlSelector: e => closestUrl(e)?.substringBefore("?")
+            });
+            // names use non-breaking spaces
+            let performerName = (link: Element | undefined) => link?.textContent?.replace(/\s+/g, " ").trim()
+            check(Target.Performer, "a[href^='/b/']", {
+                observe: true,
+                displaySelector: e => isPerformer(e) ? e : null,
+                nameSelector: performerName
+            });
+            // Performer pages share "/b/<slug>" and their layout with tag and machine pages. On a performer's page,
+            // the "Featuring:" lines of its scenes link back to the page itself. Its heading ("Lydia Mc Lane, page 1 of 14")
+            // spells names differently, so take the name from that link ("Lydia McLane").
+            let ownPerformerLink = (main: Element) => Array.from(main.querySelectorAll("a[href^='/b/']"))
+                .find(a => a.getAttribute("href") === window.location.pathname && isPerformer(a))
+            check(Target.Performer, "#main_content", {
+                observe: true,
+                displaySelector: e => ownPerformerLink(e) ? Array.from(e.querySelectorAll(":scope > div"))
+                    .find(div => /, page \d+ of \d+$/.test(div.textContent?.trim() ?? "")) : null,
+                urlSelector: _ => currentSite().substringBefore("?"),
+                nameSelector: e => performerName(ownPerformerLink(e))
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;

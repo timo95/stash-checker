@@ -21,9 +21,21 @@ export function onAddition(selector: string, callback: (e: Element) => void) {
             .filter(e => !e.matches(exclude) && !e.parentElement?.matches(exclude))
             .forEach(callback);
     });
-    let body = document.querySelector("body")!;
-    observer.observe(body, {childList: true, subtree: true});
+    // Observe the whole document: some sites (e.g. those using Turbo) navigate by replacing <body>,
+    // so the new body and everything in it is added content
+    observer.observe(document.documentElement, {childList: true, subtree: true});
     observerList.push(observer)
+}
+
+/**
+ * Run the callback when the page replaces its <body> element, with the new body.
+ */
+export function onBodyReplaced(callback: (body: HTMLElement) => void) {
+    new MutationObserver((mutations) => {
+        mutations.flatMap(m => Array.from(m.addedNodes))
+            .filter(n => n instanceof HTMLBodyElement)
+            .forEach(body => callback(body as HTMLElement));
+    }).observe(document.documentElement, {childList: true});
 }
 
 export function clearObservers() {
