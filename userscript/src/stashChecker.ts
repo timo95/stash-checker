@@ -963,6 +963,31 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "closeupmall.com":
+        case "www.closeupmall.com":
+        case "megamalldownloads.com":
+        case "www.megamalldownloads.com": {
+            // Shops with the same Shopify theme.
+            // Product links may be "/products/<slug>" or "/collections/<collection>/products/<slug>" with tracking parameters.
+            // Normalize to the canonical "/products/<slug>" URL.
+            let productUrl = (url: string | undefined) => {
+                let slug = url?.match(/\/products\/([^/?#]+)/)?.[1]
+                return slug ? `https://${window.location.host.replace(/^www\./, "")}/products/${slug}` : undefined
+            }
+            if (window.location.pathname.includes("/products/")) {
+                check(Target.Scene, "h1[itemprop='name']", {
+                    urlSelector: _ => productUrl(currentSite())
+                });
+            }
+            // Product cards on search, collection and product pages
+            check(Target.Scene, "a.product-grid-item[href*='/products/']", {
+                observe: true,
+                urlSelector: e => productUrl(closestUrl(e)),
+                titleSelector: e => e.querySelector(":scope > p")?.textContent?.trim(),
+                displaySelector: e => e.querySelector(":scope > p")
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;

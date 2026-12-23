@@ -5,6 +5,7 @@
 - Add XSiteAbility sites (90 sites)
 - Add PaysiteManager sites (45 sites)
 - Add Futile Struggles
+- Add MegaMallDownloads and CloseUpMall
 
 ## [1.2.4]
 
