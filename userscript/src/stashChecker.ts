@@ -1034,16 +1034,16 @@ export async function runStashChecker() {
                 nameSelector: performerName
             });
             // Performer pages share "/b/<slug>" and their layout with tag and machine pages. On a performer's page,
-            // the "Featuring:" lines of its scenes link back to the page itself. Its heading spells names differently
-            // ("Lydia Mc Lane"), so take the name from that link ("Lydia McLane").
-            let ownPerformerLink = () => Array.from(document.querySelectorAll("#main_content a[href^='/b/']"))
+            // the "Featuring:" lines of its scenes link back to the page itself. Its heading ("Lydia Mc Lane, page 1 of 14")
+            // spells names differently, so take the name from that link ("Lydia McLane").
+            let ownPerformerLink = (main: Element) => Array.from(main.querySelectorAll("a[href^='/b/']"))
                 .find(a => a.getAttribute("href") === window.location.pathname && isPerformer(a))
-            check(Target.Performer, "#main_content > div", {
+            check(Target.Performer, "#main_content", {
                 observe: true,
-                displaySelector: e => window.location.pathname.startsWith("/b/")
-                    && /, page \d+ of \d+$/.test(e.textContent?.trim() ?? "") && ownPerformerLink() ? e : null,
+                displaySelector: e => ownPerformerLink(e) ? Array.from(e.querySelectorAll(":scope > div"))
+                    .find(div => /, page \d+ of \d+$/.test(div.textContent?.trim() ?? "")) : null,
                 urlSelector: _ => currentSite().substringBefore("?"),
-                nameSelector: _ => performerName(ownPerformerLink())
+                nameSelector: e => performerName(ownPerformerLink(e))
             });
             break;
         }
