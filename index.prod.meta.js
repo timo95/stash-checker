@@ -156,6 +156,8 @@
 // @match *://www.bondagecrossdresser.com/*
 // @match *://bondagedivas.com/*
 // @match *://www.bondagedivas.com/*
+// @match *://bondagedownsouth.com/*
+// @match *://www.bondagedownsouth.com/*
 // @match *://boundguys.com/*
 // @match *://www.boundguys.com/*
 // @match *://boundinthemidwest.com/*
@@ -174,6 +176,8 @@
 // @match *://www.catherinesterling.com/*
 // @match *://chrissinalovegag.com/*
 // @match *://www.chrissinalovegag.com/*
+// @match *://christinabound.com/*
+// @match *://www.christinabound.com/*
 // @match *://christinacarter.com/*
 // @match *://www.christinacarter.com/*
 // @match *://christinasapphire.com/*
@@ -314,6 +318,10 @@
 // @match *://www.wmwfetishfun.com/*
 // @match *://woofbound.com/*
 // @match *://www.woofbound.com/*
+// @match *://xsiteability.com/*
+// @match *://www.xsiteability.com/*
+// @match *://zonahbellum.com/*
+// @match *://www.zonahbellum.com/*
 // @match *://zonahbellum.net/*
 // @match *://www.zonahbellum.net/*
 // @match *://aeriefans.com/*
