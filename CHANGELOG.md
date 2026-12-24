@@ -1,6 +1,7 @@
 
 ## [WIP]
 
+- Support archived pages on the Wayback Machine (web.archive.org)
 - Add Bondage Cafe and Jim Weathers Archives
 - Add Jay Edwards
 - Add Bondage Junkies
