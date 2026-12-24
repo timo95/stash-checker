@@ -46,6 +46,7 @@ export default {
         "*://stashdb.org/*",
         "*://theporndb.net/*",
         "*://warashi-asian-pornstars.fr/*",
+        "*://web.archive.org/web/*",
         "*://www.adultfilmdatabase.com/*",
         "*://www.animecharactersdatabase.com/*",
         "*://www.avbase.net/*",

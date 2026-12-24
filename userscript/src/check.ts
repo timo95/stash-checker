@@ -17,6 +17,7 @@ import {onAddition} from "./observer";
 import {customDisplayRules} from "./settings/display";
 import {booleanOptions, getEnumOptionMethod, OptionKey} from "./settings/providers";
 import {nakedDomain} from "./util/stringUtils";
+import {unarchived} from "./util/wayback";
 
 const supportedDataFields = new Map<Target, DataField[]>([
     [Target.Scene, [DataField.Id, DataField.Title, DataField.Organized, DataField.Studio, DataField.Code, DataField.Date, DataField.Tags, DataField.Files]],
@@ -156,7 +157,7 @@ async function checkElement(
     if (urlSelector) {
         let urls = [urlSelector(element) ?? []].flat().filter(url => url)
         if (urls.length > 0) {
-            for (let url of new Set(urls.map(nakedDomain))) {
+            for (let url of new Set(urls.map(url => nakedDomain(unarchived(url))))) {
                 console.debug(`URL: ${url}`);
                 await queryStash(url, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Url, customFilter, stashIdEndpoint);
             }
@@ -226,7 +227,7 @@ function ignorePerformerName(name: string): boolean {
 function getCustomRules(target: Target): CustomDisplayRule[] {
     let targetRules = customDisplayRules.filter(rule => rule.target === target)
     // @ts-ignore: Property 'URLPattern' does not exist TODO remove
-    return targetRules.filter(rule => new URLPattern(rule.pattern, self.location.href).test(window.location.href))
+    return targetRules.filter(rule => new URLPattern(rule.pattern, self.location.href).test(unarchived(window.location.href)))
 }
 
 /**
