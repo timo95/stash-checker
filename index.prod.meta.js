@@ -8,6 +8,7 @@
 // @match *://coomer.st/*
 // @match *://erommdtube.com/*
 // @match *://duga.jp/*
+// @match *://estore.surfnetcorp.com/store/zfxproductions/*
 // @match *://fansdb.cc/*
 // @match *://fansdb.xyz/*
 // @match *://fansly.com/*
@@ -58,8 +59,10 @@
 // @match *://www.pornteengirl.com/*
 // @match *://www.puffynetwork.com/*
 // @match *://www.thenude.com/*
+// @match *://www.zfx-shockwavevideo.com/*
 // @match *://xcity.jp/*
 // @match *://xslist.org/*
+// @match *://zfx-shockwavevideo.com/*
 // @match *://www.alsscan.com/*
 // @match *://www.domai.com/*
 // @match *://www.eroticbeauty.com/*

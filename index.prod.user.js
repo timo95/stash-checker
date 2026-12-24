@@ -8,6 +8,7 @@
 // @match *://coomer.st/*
 // @match *://erommdtube.com/*
 // @match *://duga.jp/*
+// @match *://estore.surfnetcorp.com/store/zfxproductions/*
 // @match *://fansdb.cc/*
 // @match *://fansdb.xyz/*
 // @match *://fansly.com/*
@@ -58,8 +59,10 @@
 // @match *://www.pornteengirl.com/*
 // @match *://www.puffynetwork.com/*
 // @match *://www.thenude.com/*
+// @match *://www.zfx-shockwavevideo.com/*
 // @match *://xcity.jp/*
 // @match *://xslist.org/*
+// @match *://zfx-shockwavevideo.com/*
 // @match *://www.alsscan.com/*
 // @match *://www.domai.com/*
 // @match *://www.eroticbeauty.com/*
@@ -5432,6 +5435,47 @@
                 });
                 break;
               }
+
+             case "zfx-shockwavevideo.com":
+             case "www.zfx-shockwavevideo.com":
+              {
+                let movieTitle = title => title?.replace(/^ZFX(-Shockwave)?\s*-\s*/, "").trim();
+                if (window.location.pathname.endsWith("-movie.html")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "body > h1", {
+                  urlSelector: _ => currentSite().substringBefore("?"),
+                  titleSelector: e => movieTitle(e.textContent ?? void 0)
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a[href$='-movie.html']", {
+                  urlSelector: e => closestUrl(e)?.substringBefore("?")
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "a[href*='zfx-models/']", {
+                  urlSelector: e => closestUrl(e)?.substringBefore("?")
+                });
+                break;
+              }
+
+             case "estore.surfnetcorp.com":
+              if (window.location.pathname.startsWith("/store/zfxproductions/")) {
+                let productUrl = url => {
+                  let id = url?.match(/[?&]fullid=([^&#]+)/i)?.[1];
+                  return id ? `https://estore.surfnetcorp.com/store/zfxproductions/products.cfm?fullid=${id}` : void 0;
+                };
+                let productTitle = title => title?.trim().replace(/^ZFX(-Shockwave)?\s*-\s*/, "").replace(/\s*-\s*Full[ -]Movie$/, "").trim();
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "h1.product-info-title", {
+                  urlSelector: _ => productUrl(currentSite()),
+                  titleSelector: e => productTitle(e.textContent)
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".product-card h3.product-title", {
+                  observe: true,
+                  urlSelector: e => productUrl(e.closest(".product-card")?.querySelector("a[href*='fullid=' i]")?.href),
+                  titleSelector: e => productTitle(e.getAttribute("title"))
+                });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".cross-sell-title", {
+                  observe: true,
+                  urlSelector: e => productUrl(closestUrl(e)),
+                  titleSelector: e => productTitle(e.textContent)
+                });
+              }
+              break;
 
              default:
               console.warn("No configuration for website found.");
