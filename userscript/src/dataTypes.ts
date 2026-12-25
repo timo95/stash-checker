@@ -50,6 +50,11 @@ export interface DisplayOptions {
     color: string,
 }
 
+/**
+ * Display options for matches not covered by a custom display rule
+ */
+export const defaultDisplay: DisplayOptions = {color: "green"}
+
 export interface CustomDisplayRule {
     target: Target,
     pattern: string,

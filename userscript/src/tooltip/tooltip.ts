@@ -1,5 +1,6 @@
 import {
     DataField, DateFormat,
+    defaultDisplay,
     DisplayOptions,
     readable,
     StashEndpoint,
@@ -222,6 +223,12 @@ export function prefixSymbol(
             symbol.innerHTML = `${stringOptions.get(OptionKey.checkMark)!}&nbsp;`;
         }
         symbol.style.color = data[0].display.color;
+        // A scene found only by its title may be a different scene with the same title. Keep colors of custom rules.
+        let titleOnly = data.every(entry => entry.queries.every(query => query.types.every(type => type === Type.Title)))
+        if (target === Target.Scene && titleOnly && data[0].display.color === defaultDisplay.color) {
+            symbol.style.color = "goldenrod";
+            tooltip = `${targetReadable} only matched by title<br>`;
+        }
     }
 
     // All used queries

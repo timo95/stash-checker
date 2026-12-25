@@ -1,6 +1,7 @@
 
 ## [WIP]
 
+- Show scenes only matched by title with a yellow check mark
 - Add ZFX Productions
 - Add House of Gord
 - Add MyMemberSite sites (372 sites)
