@@ -8,13 +8,16 @@ export const isWayback = window.location.host === "web.archive.org"
 
 /**
  * The original URL of an archived URL. Old captures may keep a default port ("http://example.com:80/").
+ * Archived URLs can also lack the scheme ("/web/2017.../example.com/") or have a single slash after it.
  * Other URLs are returned unchanged.
  */
 export function unarchived(url: string): string {
     if (!isWayback || !archivePrefix.test(url)) {
         return url
     }
-    return url.replace(archivePrefix, "").replace(/^(https?:\/\/[^\/?#]+?):(80|443)(?=[\/?#]|$)/i, "$1")
+    let original = url.replace(archivePrefix, "")
+    original = /^https?:/i.test(original) ? original.replace(/^(https?:)\/*/i, "$1//") : `http://${original}`
+    return original.replace(/^(https?:\/\/[^\/?#]+?):(80|443)(?=[\/?#]|$)/i, "$1")
 }
 
 /**
