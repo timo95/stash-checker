@@ -4,6 +4,7 @@ import {firstText} from "./utils";
 import {isSiteBlocked} from "./settings/menu";
 import {capitalized} from "./util/stringUtils";
 import networks from "./networks.json";
+import {isWayback, pageLocation} from "./util/wayback";
 
 export async function runStashChecker() {
     // Stop, if site block is configured
@@ -13,13 +14,20 @@ export async function runStashChecker() {
     }
 
     console.info("Running Stash Checker")
-    let currentSite = () => window.location.href
+    // On the Wayback Machine, this is the archived site's URL
+    let pageUrl = pageLocation()
+    let currentSite = () => pageUrl.href
     let closestUrl = (e: Element) => e.closest("a")?.href
     let directChildTextNode = (e: Element | null | undefined) => Array.from(e?.childNodes ?? []).find(n => n.isText() && !n.textContent?.isBlank())
 
     // Sites sharing a CMS are listed in networks.json and configured together as "network:<name>"
-    let host = window.location.host
+    let host = pageUrl.host
     let network = Object.entries(networks).find(([_, hosts]) => hosts.includes(host))?.[0]
+    // Archived pages show the site as it was then. Some sites have moved to another CMS since (e.g. ShinyBound
+    // from XSiteAbility to PaysiteManager), so recognize XSiteAbility pages by their path.
+    if (isWayback && pageUrl.pathname.startsWith("/x-new/")) {
+        network = "xsiteability"
+    }
 
     switch (network ? `network:${network}` : host) {
         case "www.iwara.tv": {
@@ -35,7 +43,7 @@ export async function runStashChecker() {
             check(Target.Scene, ".page-video__details > .text--h1", {
                 observe: true,
                 urlSelector: _ => prepareUrl(currentSite()),
-                codeSelector: () => window.location.pathname.match(codeRegex)?.[0]
+                codeSelector: () => pageUrl.pathname.match(codeRegex)?.[0]
             });
             check(Target.Scene, "a.videoTeaser__title", {
                 observe: true,
@@ -71,13 +79,13 @@ export async function runStashChecker() {
             break;
         }
         case "duga.jp": {
-            if (window.location.pathname.startsWith("/ppv/") || window.location.pathname.startsWith("/month/")) {
+            if (pageUrl.pathname.startsWith("/ppv/") || pageUrl.pathname.startsWith("/month/")) {
                 check(Target.Scene, "#contentsname.title", {
                     urlSelector: _ => currentSite().replace("/month/", "/ppv/"),
                     codeSelector: _ => document.querySelector("[itemprop='mpn']")?.textContent
                 });
                 check(Target.Studio, ".maintitle.multiple", {urlSelector: currentSite});
-            } else if (window.location.pathname.startsWith("/search/=/performerid=")) {
+            } else if (pageUrl.pathname.startsWith("/search/=/performerid=")) {
                 check(Target.Performer, ".performerdetail .name", {
                     urlSelector: currentSite,
                 });
@@ -156,9 +164,9 @@ export async function runStashChecker() {
             check(Target.Performer, "a[href*='characters.php']:not([href*='_']):not([href*='series'])");
             break;
         case "www.iafd.com": {
-            if (window.location.pathname.startsWith("/person.rme/id=")) {
+            if (pageUrl.pathname.startsWith("/person.rme/id=")) {
                 check(Target.Performer, "h1", {urlSelector: currentSite});
-            } else if (window.location.pathname.startsWith("/title.rme/id=")) {
+            } else if (pageUrl.pathname.startsWith("/title.rme/id=")) {
                 check(Target.Scene, "h1", {urlSelector: currentSite});
             }
             check(Target.Performer, "a[href*='/person.rme/id=']");
@@ -167,12 +175,12 @@ export async function runStashChecker() {
             break;
         }
         case "www.imdb.com": {
-            if (window.location.pathname.startsWith("/title/")) {
+            if (pageUrl.pathname.startsWith("/title/")) {
                 // Scene page
                 check(Target.Scene, "[data-testid='hero__pageTitle'] > span[data-testid='hero__primary-text']", {
                     urlSelector: _ => currentSite().substringBefore("?")
                 });
-            } else if (window.location.pathname.startsWith("/name/")) {
+            } else if (pageUrl.pathname.startsWith("/name/")) {
                 // Person page
                 check(Target.Performer, "[data-testid='hero__pageTitle'] > span[data-testid='hero__primary-text']", {
                     urlSelector: _ => currentSite().substringBefore("?")
@@ -267,7 +275,7 @@ export async function runStashChecker() {
                     return (first && second) ? first + second : first
                 },
             });
-            if (window.location.pathname.startsWith("/v/")) {
+            if (pageUrl.pathname.startsWith("/v/")) {
                 check(Target.Scene, "a[href^='/v/'] > .video-number", {
                     titleSelector: e => e.parentElement?.title?.trim(),
                     codeSelector: e => e.textContent?.trim(),
@@ -286,13 +294,13 @@ export async function runStashChecker() {
             let stashIdEndpoint = "https://api.theporndb.net/graphql";
             check(Target.Performer, "div.pl-4 > h2", {
                 observe: true,
-                displaySelector: e => window.location.pathname.startsWith("/performers/") ? e : null,
+                displaySelector: e => pageUrl.pathname.startsWith("/performers/") ? e : null,
                 urlSelector: currentSite,
                 stashIdSelector
             });
             check(Target.Performer, "div.pl-4 > h2", {
                 observe: true,
-                displaySelector: e => window.location.pathname.startsWith("/performers/") ? e : null,
+                displaySelector: e => pageUrl.pathname.startsWith("/performers/") ? e : null,
                 urlSelector: null,
                 nameSelector: null,
                 stashIdSelector,
@@ -300,13 +308,13 @@ export async function runStashChecker() {
             });
             check(Target.Scene, "div.flex.justify-between > h2", {
                 observe: true,
-                displaySelector: e => window.location.pathname.startsWith("/scenes/") || window.location.pathname.startsWith("/jav/") ? e : null,
+                displaySelector: e => pageUrl.pathname.startsWith("/scenes/") || pageUrl.pathname.startsWith("/jav/") ? e : null,
                 urlSelector: currentSite,
                 stashIdSelector
             });
             check(Target.Scene, "div.flex.justify-between > h2", {
                 observe: true,
-                displaySelector: e => window.location.pathname.startsWith("/scenes/") || window.location.pathname.startsWith("/jav/") ? e : null,
+                displaySelector: e => pageUrl.pathname.startsWith("/scenes/") || pageUrl.pathname.startsWith("/jav/") ? e : null,
                 urlSelector: null,
                 titleSelector: null,
                 stashIdSelector,
@@ -314,13 +322,13 @@ export async function runStashChecker() {
             });
             check(Target.Group, "div.flex.justify-between > h2", {
                 observe: true,
-                displaySelector: e => window.location.pathname.startsWith("/movies/") ? e : null,
+                displaySelector: e => pageUrl.pathname.startsWith("/movies/") ? e : null,
                 urlSelector: currentSite,
                 stashIdSelector
             });
             check(Target.Group, "div.flex.justify-between > h2", {
                 observe: true,
-                displaySelector: e => window.location.pathname.startsWith("/movies/") ? e : null,
+                displaySelector: e => pageUrl.pathname.startsWith("/movies/") ? e : null,
                 urlSelector: null,
                 nameSelector: null,
                 stashIdSelector,
@@ -332,7 +340,7 @@ export async function runStashChecker() {
             break;
         }
         case "www.javlibrary.com": {
-            let searchParams = new URLSearchParams(window.location.search)
+            let searchParams = new URLSearchParams(pageUrl.search)
             check(Target.Scene, "div#video_title", {
                 urlSelector: _ => currentSite().replace(/videoreviews\.php.*$/, searchParams.get("v") + ".html"),
                 codeSelector: _ => document.querySelector("div#video_id td.text")?.textContent?.trim(),
@@ -380,12 +388,12 @@ export async function runStashChecker() {
             break;
         }
         case "www.manyvids.com": {
-            if (window.location.pathname.startsWith("/Video/")) {
+            if (pageUrl.pathname.startsWith("/Video/")) {
                 // The h1 on a video page is the video title
                 check(Target.Scene, "h1", {
                     observe: true,
                     urlSelector: currentSite,
-                    codeSelector: () => window.location.pathname.split("/")[2],
+                    codeSelector: () => pageUrl.pathname.split("/")[2],
                 });
             } else {
                 check(Target.Studio, "h1", {
@@ -405,7 +413,7 @@ export async function runStashChecker() {
             break;
         }
         case "www.minnano-av.com": {
-            if (/actress\d{1,6}/.test(window.location.pathname)) {
+            if (/actress\d{1,6}/.test(pageUrl.pathname)) {
                 check(Target.Performer, "h1", {
                     urlSelector: _ => currentSite().substringBefore("?"),
                 });
@@ -417,10 +425,10 @@ export async function runStashChecker() {
         }
         case "fc2ppvdb.com": {
             let prefix = "FC2-PPV-";
-            if (/articles\//.test(window.location.pathname)) {
+            if (/articles\//.test(pageUrl.pathname)) {
                 check(Target.Scene, "main h2.title-font", {
                     observe: true,
-                    codeSelector: _ => `${prefix}${window.location.pathname.substringAfter("articles/")}`,
+                    codeSelector: _ => `${prefix}${pageUrl.pathname.substringAfter("articles/")}`,
                     urlSelector: _ => currentSite(),
                 });
                 check(Target.Studio, "main h2.title-font ~ div a[href*='writers/']", {observe: true});
@@ -443,19 +451,19 @@ export async function runStashChecker() {
             check(Target.Studio, "a[href*='/makers/']:not([href*='page='])", {observe: true});
             check(Target.Studio, "a[href*='/labels/']:not([href*='page='])", {observe: true});
             check(Target.Group, "a[href*='/series/']:not([href*='page='])", {observe: true});
-            if (/talents\//.test(window.location.pathname)) {
+            if (/talents\//.test(pageUrl.pathname)) {
                 check(Target.Performer, "h1:first-child", {observe: true})
             }
-            if (/works\//.test(window.location.pathname)) {
+            if (/works\//.test(pageUrl.pathname)) {
                 check(Target.Scene, "h1:first-child", {
                     observe: true,
                     codeSelector: _ => currentSite().substringAfter("works/")?.substringAfter(":") || currentSite().substringAfter("works/"),
                 })
             }
-            if (/makers\/|labels\//.test(window.location.pathname)) {
+            if (/makers\/|labels\//.test(pageUrl.pathname)) {
                 check(Target.Studio, "h1:first-child", {observe: true})
             }
-            if (/series\//.test(window.location.pathname)) {
+            if (/series\//.test(pageUrl.pathname)) {
                 check(Target.Group, "h1:first-child", {observe: true})
             }
             break;
@@ -481,7 +489,7 @@ export async function runStashChecker() {
             });
             let exclude = ":not([href*='/pairings']):not([href*='/studio']):not([href*='/virtual-reality']):not([href*='/scenes']):not([href*='/movies']):not([href*='/tags']):not([title$=' Home'])"
             check(Target.Performer, `a[href^='https://www.data18.com/name/']${exclude}`, {observe: true});
-            if (window.location.pathname === "/names/pornstars") {
+            if (pageUrl.pathname === "/names/pornstars") {
                 check(Target.Performer, `a[href^='https://www.data18.com/name/']${exclude}`, {
                     observe: true,
                     displaySelector: e => e.parentElement?.querySelector("div"),
@@ -492,12 +500,12 @@ export async function runStashChecker() {
         }
         case "www.adultfilmdatabase.com": {
             check(Target.Performer, "h1.w3-opacity", {
-                displaySelector: e => window.location.pathname.startsWith("/actor/") ? e : null,
+                displaySelector: e => pageUrl.pathname.startsWith("/actor/") ? e : null,
                 urlSelector: currentSite
             });
             check(Target.Scene, "h1[itemprop='name']", {urlSelector: currentSite});
             check(Target.Studio, "h1.w3-opacity", {
-                displaySelector: e => window.location.pathname.startsWith("/studio/") ? e : null,
+                displaySelector: e => pageUrl.pathname.startsWith("/studio/") ? e : null,
                 urlSelector: currentSite
             });
             check(Target.Studio, "a[href^='/studio/']", {observe: true});
@@ -558,7 +566,7 @@ export async function runStashChecker() {
                 observe: true,
                 urlSelector: e => closestUrl(e)?.substringBefore("/Cat")
             });
-            if (window.location.pathname.startsWith("/clips/page/studios")) {
+            if (pageUrl.pathname.startsWith("/clips/page/studios")) {
                 check(Target.Studio, `a${hrefStudio}`, {observe: true});
             }
             check(Target.Scene, "h1[data-testid*='clip-page-clipTitle']", {urlSelector: currentSite});
@@ -635,7 +643,7 @@ export async function runStashChecker() {
                 observe: true,
                 urlSelector: _ => currentSite().substringBefore('?')
             });
-            if (window.location.pathname.startsWith("/models/")) {
+            if (pageUrl.pathname.startsWith("/models/")) {
                 check(Target.Performer, ".profile > h2", {
                     observe: true,
                     urlSelector: _ => currentSite().substringBefore('?')
@@ -707,11 +715,11 @@ export async function runStashChecker() {
             break;
         }
         case "gayeroticvideoindex.com": {
-            if (window.location.pathname.startsWith("/performer/")) {
+            if (pageUrl.pathname.startsWith("/performer/")) {
                 check(Target.Performer, "[id='data'] h1", {urlSelector: currentSite});
-            } else if (window.location.pathname.startsWith("/episode/")) {
+            } else if (pageUrl.pathname.startsWith("/episode/")) {
                 check(Target.Scene, "[id='data'] h1", {urlSelector: currentSite});
-            } else if (window.location.pathname.startsWith("/video/")) {
+            } else if (pageUrl.pathname.startsWith("/video/")) {
                 check(Target.Group, "[id='data'] h1", {urlSelector: currentSite});
             }
             check(Target.Performer, "a[href*='performer/']", {observe: true});
@@ -722,13 +730,13 @@ export async function runStashChecker() {
         case "pmvhaven.com": {
             check(Target.Scene, "h1.font-bold", {
                 observe: true,
-                displaySelector: e => window.location.pathname.startsWith("/video/") ? e : null,
+                displaySelector: e => pageUrl.pathname.startsWith("/video/") ? e : null,
                 urlSelector: currentSite
             });
             check(Target.Scene, "a[href^='/video/'] h3, a[href^='/video/'] h4", {observe: true});
             check(Target.Studio, "h1.font-bold", {
                 observe: true,
-                displaySelector: e => (window.location.pathname.startsWith("/creator/") || window.location.pathname.startsWith("/users/")) ? e : null,
+                displaySelector: e => (pageUrl.pathname.startsWith("/creator/") || pageUrl.pathname.startsWith("/users/")) ? e : null,
                 urlSelector: currentSite
             });
             check(Target.Studio, "a[href^='/creator/'] h3, a[href^='/users/'] h3, [class*='group/uploader'] span", {observe: true});
@@ -779,12 +787,12 @@ export async function runStashChecker() {
             });
             check(Target.Tag, ".MainContent > .NarrowPage h3 > span", {
                 ...stashBoxDefault,
-                displaySelector: e => window.location.pathname.startsWith("/tags/") ? e : null,  // only on tag page
+                displaySelector: e => pageUrl.pathname.startsWith("/tags/") ? e : null,  // only on tag page
                 stashIdSelector: () => findId(currentSite()),
             });
             check(Target.Tag, `a[href^='/tags/']${exclude}, a[href^='https://${currentSite()}/tags/']${exclude}`, {
                 ...stashBoxDefault,
-                displaySelector: e => window.location.pathname === "/tags" ? e : null,  // only on overview page
+                displaySelector: e => pageUrl.pathname === "/tags" ? e : null,  // only on overview page
                 stashIdSelector: (e) => findId(closestUrl(e)),
             });
             break;
@@ -810,14 +818,14 @@ export async function runStashChecker() {
 				   nameSelector: e => e.querySelector('.ActorThumb-Card-Name-Text')?.textContent?.trim() ?? e.getAttribute('title') ?? e.textContent?.trim(),
                 displaySelector: e => e.querySelector('.ActorThumb-Card-Name-Text') ?? e
 			});
-			if (window.location.pathname.startsWith('/en/model/view/')) {
+			if (pageUrl.pathname.startsWith('/en/model/view/')) {
 				check(Target.Performer, "h1.Title", {
 					observe: true,
 					urlSelector: _ => currentSite().substringBefore('?')
 				});
 			}
 			// Note: <title> tag prepends "Pics from" and is unreliable - use h1 instead
-			if (window.location.pathname.startsWith('/en/update/')) {
+			if (pageUrl.pathname.startsWith('/en/update/')) {
 				check(Target.Scene, "h1.TitleBlock-Title", {
 					observe: true,
 					urlSelector: _ => currentSite().substringBefore('?')
@@ -840,11 +848,11 @@ export async function runStashChecker() {
                 let id = url?.match(/\/sets\.php\?(?:.*&)?id=(\d+)/)?.[1]
                 return id ? `https://www.futilestruggles.com/trial/sets.php?id=${id}` : undefined
             }
-            if (window.location.pathname.endsWith("/gallery.php")) {
+            if (pageUrl.pathname.endsWith("/gallery.php")) {
                 check(Target.Scene, "div.title_bar > span", {
                     urlSelector: _ => sceneUrl(currentSite())
                 });
-            } else if (window.location.pathname.endsWith("/sets.php")) {
+            } else if (pageUrl.pathname.endsWith("/sets.php")) {
                 check(Target.Performer, "div.title_bar > span.title_bar_hilite", {
                     urlSelector: _ => performerUrl(currentSite())
                 });
@@ -861,7 +869,7 @@ export async function runStashChecker() {
             break;
         }
         case "network:paysitemanager": {
-            let path = window.location.pathname
+            let path = pageUrl.pathname
             if (path.startsWith("/updates/")) {
                 check(Target.Scene, "h1", {
                     urlSelector: _ => currentSite().substringBefore('?')
@@ -896,11 +904,11 @@ export async function runStashChecker() {
             // Scene links may carry an extra "&user=<site>" parameter. Normalize to "/x-new/new-set.php?setid=<id>"
             let sceneUrl = (url: string | undefined) => {
                 let id = url?.match(/\/new-set\.php\?(?:.*&)?setid=(\d+)/)?.[1]
-                return id ? `${window.location.origin}/x-new/new-set.php?setid=${id}` : undefined
+                return id ? `${pageUrl.origin}/x-new/new-set.php?setid=${id}` : undefined
             }
             // Some sites show quotes with stray backslashes, e.g. "Jolie\'s Strappado"
             let sceneTitle = (e: Element) => firstText(e)?.replace(/\\(['"\\])/g, "$1")
-            if (window.location.pathname.endsWith("/new-set.php")) {
+            if (pageUrl.pathname.endsWith("/new-set.php")) {
                 check(Target.Scene, ".container > .row-fluid > .span12 > h3", {
                     urlSelector: _ => sceneUrl(currentSite()),
                     titleSelector: sceneTitle
@@ -972,9 +980,9 @@ export async function runStashChecker() {
             // Normalize to the canonical "/products/<slug>" URL.
             let productUrl = (url: string | undefined) => {
                 let slug = url?.match(/\/products\/([^/?#]+)/)?.[1]
-                return slug ? `https://${window.location.host.replace(/^www\./, "")}/products/${slug}` : undefined
+                return slug ? `https://${pageUrl.host.replace(/^www\./, "")}/products/${slug}` : undefined
             }
-            if (window.location.pathname.includes("/products/")) {
+            if (pageUrl.pathname.includes("/products/")) {
                 check(Target.Scene, "h1[itemprop='name']", {
                     urlSelector: _ => productUrl(currentSite())
                 });
@@ -991,7 +999,7 @@ export async function runStashChecker() {
         case "houseofgord.com":
         case "www.houseofgord.com": {
             // The site navigates with Turbo, so pages can change without a reload: check the path when elements appear
-            let isScenePage = () => window.location.pathname.startsWith("/d/")
+            let isScenePage = () => pageUrl.pathname.startsWith("/d/")
             // "Featuring:" lists performers separated by commas, then the machines used, sometimes after " - ".
             // Keywords follow after a line break. All of them link to "/b/<slug>".
             let featuredPerformers = (block: Element) => {
@@ -1037,7 +1045,7 @@ export async function runStashChecker() {
             // the "Featuring:" lines of its scenes link back to the page itself. Its heading ("Lydia Mc Lane, page 1 of 14")
             // spells names differently, so take the name from that link ("Lydia McLane").
             let ownPerformerLink = (main: Element) => Array.from(main.querySelectorAll("a[href^='/b/']"))
-                .find(a => a.getAttribute("href") === window.location.pathname && isPerformer(a))
+                .find(a => a.getAttribute("href") === pageUrl.pathname && isPerformer(a))
             check(Target.Performer, "#main_content", {
                 observe: true,
                 displaySelector: e => ownPerformerLink(e) ? Array.from(e.querySelectorAll(":scope > div"))
@@ -1051,7 +1059,7 @@ export async function runStashChecker() {
         case "www.zfx-shockwavevideo.com": {
             // Titles read "ZFX - Creep" (or "ZFX-Shockwave - ...") on movie pages, just "Creep" in the movie list
             let movieTitle = (title: string | undefined) => title?.replace(/^ZFX(-Shockwave)?\s*-\s*/, "").trim()
-            if (window.location.pathname.endsWith("-movie.html")) {
+            if (pageUrl.pathname.endsWith("-movie.html")) {
                 check(Target.Scene, "body > h1", {
                     urlSelector: _ => currentSite().substringBefore("?"),
                     titleSelector: e => movieTitle(e.textContent ?? undefined)
@@ -1069,7 +1077,7 @@ export async function runStashChecker() {
             break;
         }
         case "estore.surfnetcorp.com": {
-            if (window.location.pathname.startsWith("/store/zfxproductions/")) {
+            if (pageUrl.pathname.startsWith("/store/zfxproductions/")) {
                 // The ZFX store. Products are full movies ("ZFX - Creep-Full Movie", once "-Full-Movie") and clips
                 // ("ZFX - Creep Clip 03"), a few named "ZFX-Shockwave - ..." or "ZFX- ...".
                 // Links add the category ("products.cfm?fullid=<id>&id=867") and spell it "fullid" or "FullID".

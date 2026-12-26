@@ -1,6 +1,7 @@
 
 ## [WIP]
 
+- Support archived pages on the Wayback Machine (web.archive.org)
 - Show scenes only matched by title with a yellow check mark
 - Match quality circles in the tooltip rate URL, code and StashID matches as good on their own
 - Add ZFX Productions
