@@ -4,6 +4,7 @@
 // @version 1.2.4
 // @author timo95
 // @match *://adultanime.dbsearch.net/*
+// @match *://borntobebound.com/*
 // @match *://closeupmall.com/*
 // @match *://coomer.st/*
 // @match *://erommdtube.com/*
@@ -38,6 +39,7 @@
 // @match *://www.animecharactersdatabase.com/*
 // @match *://www.avbase.net/*
 // @match *://www.babepedia.com/*
+// @match *://www.borntobebound.com/*
 // @match *://www.brazzers.com/*
 // @match *://www.clips4sale.com/*
 // @match *://www.closeupmall.com/*
@@ -5485,6 +5487,17 @@
                   titleSelector: e => productTitle(e.textContent)
                 });
               }
+              break;
+
+             case "borntobebound.com":
+             case "www.borntobebound.com":
+              (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "h2.art-PostHeader > a[href*='?p=']", {
+                urlSelector: e => {
+                  let id = closestUrl(e)?.match(/[?&]p=(\d+)/)?.[1];
+                  return id ? `https://borntobebound.com/updates/?p=${id}` : void 0;
+                },
+                titleSelector: e => e.textContent?.replace(/\s+/g, " ").trim()
+              });
               break;
 
              default:
