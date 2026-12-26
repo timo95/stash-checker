@@ -3392,9 +3392,7 @@
             }
             let notFilters = customRules.map((rule => rule.filter)).map(emptyToTrue);
             console.log("default");
-            void checkElement(target, element, combineFilters([], notFilters), {
-              color: "green"
-            }, checkConfig);
+            void checkElement(target, element, combineFilters([], notFilters), _dataTypes__WEBPACK_IMPORTED_MODULE_3__.Oc, checkConfig);
           }
           function emptyToTrue(s) {
             return s.length > 0 ? s : "id:{value:-1,modifier:GREATER_THAN}";
@@ -3414,6 +3412,7 @@
         HD: () => readable,
         IT: () => Method,
         J7: () => DataField,
+        Oc: () => defaultDisplay,
         Sx: () => Theme,
         T4: () => readablePlural,
         Wb: () => StashSymbol,
@@ -3426,6 +3425,9 @@
         Method["Get"] = "GET";
         Method["Post"] = "POST";
       })(Method || (Method = {}));
+      const defaultDisplay = {
+        color: "green"
+      };
       var DataField;
       (function(DataField) {
         DataField["Aliases"] = "aliases";
@@ -5535,9 +5537,12 @@
     },
     657(__unused_webpack_module, __webpack_exports__, __webpack_require__) {
       __webpack_require__.d(__webpack_exports__, {
-        M: () => StashQueryClass
+        F3: () => MatchQuality,
+        Mo: () => StashQueryClass,
+        fE: () => matchQuality
       });
       var _utils__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(185);
+      var _dataTypes__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(389);
       class StashQueryClass {
         endpoint;
         baseUrl;
@@ -5561,11 +5566,33 @@
           _utils__WEBPACK_IMPORTED_MODULE_0__.bM)(this.baseUrl, target, id)}`;
         }
         matchQualityHtml(numQueries) {
-          let matchQuality = this.types.length / numQueries;
           let color;
-          if (matchQuality == 1) color = "rgb(0,100,0)"; else if (matchQuality > .5) color = "rgb(100,100,0)"; else color = "rgb(100,50,0)";
+          switch (matchQuality(this.types, numQueries)) {
+           case MatchQuality.High:
+            color = "rgb(0,100,0)";
+            break;
+
+           case MatchQuality.Medium:
+            color = "rgb(100,100,0)";
+            break;
+
+           case MatchQuality.Low:
+            color = "rgb(100,50,0)";
+            break;
+          }
           return `<span class="matchQuality" style="background-color: ${color}"></span>`;
         }
+      }
+      var MatchQuality;
+      (function(MatchQuality) {
+        MatchQuality[MatchQuality["Low"] = 0] = "Low";
+        MatchQuality[MatchQuality["Medium"] = 1] = "Medium";
+        MatchQuality[MatchQuality["High"] = 2] = "High";
+      })(MatchQuality || (MatchQuality = {}));
+      const identifyingTypes = [ _dataTypes__WEBPACK_IMPORTED_MODULE_1__.ZU.Url, _dataTypes__WEBPACK_IMPORTED_MODULE_1__.ZU.Code, _dataTypes__WEBPACK_IMPORTED_MODULE_1__.ZU.StashId ];
+      function matchQuality(types, numQueries) {
+        if (types.some((type => identifyingTypes.includes(type)))) return MatchQuality.High;
+        return types.length / numQueries > .5 ? MatchQuality.Medium : MatchQuality.Low;
       }
     },
     219(module, __webpack_exports__, __webpack_require__) {
@@ -5614,7 +5641,7 @@
             return `<span class='stashChecker tag'>${tag.name}</span>`;
           }
           function formatQueries(queries, target, id, numQueries) {
-            return queries.map((query => new _stashQuery__WEBPACK_IMPORTED_MODULE_2__.M(query).toHtml(target, id, numQueries))).join("<br>");
+            return queries.map((query => new _stashQuery__WEBPACK_IMPORTED_MODULE_2__.Mo(query).toHtml(target, id, numQueries))).join("<br>");
           }
           function formatEntryData(entry, target, numQueries) {
             return "<hr>" + Object.entries(entry).map((([key, value]) => value ? propertyStrings.get(key)?.(value, entry.queries, target, numQueries) : void 0)).filter((s => s)).join("");
@@ -5628,13 +5655,13 @@
                 let targetQueries = new Map(mapTarget.get(key).queries.map((v => [ v.endpoint, v ])));
                 sourceQueries.forEach(((sourceQuery, key) => {
                   if (targetQueries.has(key)) {
-                    let s = new _stashQuery__WEBPACK_IMPORTED_MODULE_2__.M(sourceQuery);
+                    let s = new _stashQuery__WEBPACK_IMPORTED_MODULE_2__.Mo(sourceQuery);
                     s.addTypes(targetQueries.get(key).types);
                     sourceQuery = s;
                   }
                   targetQueries.set(key, sourceQuery);
                 }));
-                sourceEntry.queries = Array.from(targetQueries.values()).map((q => new _stashQuery__WEBPACK_IMPORTED_MODULE_2__.M(q))).sort(((a, b) => a.compareTo(b)));
+                sourceEntry.queries = Array.from(targetQueries.values()).map((q => new _stashQuery__WEBPACK_IMPORTED_MODULE_2__.Mo(q))).sort(((a, b) => a.compareTo(b)));
               }
               mapTarget.set(key, sourceEntry);
             }));
@@ -5697,6 +5724,12 @@
               symbol.setAttribute("data-symbol", _dataTypes__WEBPACK_IMPORTED_MODULE_0__.Wb.Check);
               if (_settings_providers__WEBPACK_IMPORTED_MODULE_4__.$k.get(_settings_providers__WEBPACK_IMPORTED_MODULE_4__.vw.showCheckMark)) symbol.innerHTML = `${_settings_providers__WEBPACK_IMPORTED_MODULE_4__.i3.get(_settings_providers__WEBPACK_IMPORTED_MODULE_4__.vw.checkMark)}&nbsp;`;
               symbol.style.color = data[0].display.color;
+              let bestQuality = Math.max(...data.flatMap((entry => entry.queries.map((query => (0, 
+              _stashQuery__WEBPACK_IMPORTED_MODULE_2__.fE)(query.types, queryTypes.length))))));
+              if (target === _dataTypes__WEBPACK_IMPORTED_MODULE_0__.We.Scene && bestQuality < _stashQuery__WEBPACK_IMPORTED_MODULE_2__.F3.High && data[0].display.color === _dataTypes__WEBPACK_IMPORTED_MODULE_0__.Oc.color) {
+                symbol.style.color = "goldenrod";
+                tooltip = `${targetReadable} only matched by title<br>`;
+              }
             }
             tooltip += `Endpoints: ${endpoints.join(", ")}`;
             tooltip += "<br>";
