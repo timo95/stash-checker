@@ -37,11 +37,32 @@ export class StashQueryClass implements StashQuery {
     }
 
     private matchQualityHtml(numQueries: number): string {
-        let matchQuality = this.types.length / numQueries
         let color;
-        if (matchQuality == 1) color = "rgb(0,100,0)";
-        else if (matchQuality > 0.5) color = "rgb(100,100,0)";
-        else color = "rgb(100,50,0)";
+        switch (matchQuality(this.types, numQueries)) {
+            case MatchQuality.High: color = "rgb(0,100,0)"; break;
+            case MatchQuality.Medium: color = "rgb(100,100,0)"; break;
+            case MatchQuality.Low: color = "rgb(100,50,0)"; break;
+        }
         return `<span class="matchQuality" style="background-color: ${color}"></span>`;
     }
+}
+
+export enum MatchQuality {
+    Low,
+    Medium,
+    High,
+}
+
+// These identify an entry on their own. Titles and names may be shared by different entries.
+const identifyingTypes = [Type.Url, Type.Code, Type.StashId]
+
+/**
+ * How well an entry matches, given the query types that found it and the number of query types run.
+ * A match by an identifying type is high, a match by titles or names alone at most medium.
+ */
+export function matchQuality(types: Type[], numQueries: number): MatchQuality {
+    if (types.some(type => identifyingTypes.includes(type))) {
+        return MatchQuality.High
+    }
+    return types.length / numQueries > 0.5 ? MatchQuality.Medium : MatchQuality.Low
 }

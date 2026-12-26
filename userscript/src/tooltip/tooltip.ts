@@ -11,7 +11,7 @@ import {
     Type
 } from "../dataTypes";
 import {bytesToReadable, secondsToReadable, typeToString} from "../utils";
-import {StashQuery, StashQueryClass} from "./stashQuery";
+import {MatchQuality, matchQuality, StashQuery, StashQueryClass} from "./stashQuery";
 import {symbolMouseoutListener, symbolMouseoverListener} from "./tooltipElement";
 import {booleanOptions, OptionKey, stringOptions} from "../settings/providers";
 import {createSpan} from "../util/htmlHelper";
@@ -224,8 +224,8 @@ export function prefixSymbol(
         }
         symbol.style.color = data[0].display.color;
         // A scene found only by its title may be a different scene with the same title. Keep colors of custom rules.
-        let titleOnly = data.every(entry => entry.queries.every(query => query.types.every(type => type === Type.Title)))
-        if (target === Target.Scene && titleOnly && data[0].display.color === defaultDisplay.color) {
+        let bestQuality = Math.max(...data.flatMap(entry => entry.queries.map(query => matchQuality(query.types, queryTypes.length))))
+        if (target === Target.Scene && bestQuality < MatchQuality.High && data[0].display.color === defaultDisplay.color) {
             symbol.style.color = "goldenrod";
             tooltip = `${targetReadable} only matched by title<br>`;
         }
