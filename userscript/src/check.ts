@@ -5,6 +5,7 @@ import {
     CheckOptions,
     CustomDisplayRule,
     DataField,
+    defaultDisplay,
     DisplayOptions,
     Method,
     StashEndpoint,
@@ -265,7 +266,7 @@ function checkWithCustomRules(
     // default excluding all rules
     let notFilters = customRules.map(rule => rule.filter).map(emptyToTrue)
     console.log("default")
-    void checkElement(target, element, combineFilters([], notFilters), {color: "green"}, checkConfig)
+    void checkElement(target, element, combineFilters([], notFilters), defaultDisplay, checkConfig)
 }
 
 function emptyToTrue(s: string): string {

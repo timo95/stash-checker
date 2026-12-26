@@ -1,5 +1,6 @@
 import {
     DataField, DateFormat,
+    defaultDisplay,
     DisplayOptions,
     readable,
     StashEndpoint,
@@ -10,7 +11,7 @@ import {
     Type
 } from "../dataTypes";
 import {bytesToReadable, secondsToReadable, typeToString} from "../utils";
-import {StashQuery, StashQueryClass} from "./stashQuery";
+import {MatchQuality, matchQuality, StashQuery, StashQueryClass} from "./stashQuery";
 import {symbolMouseoutListener, symbolMouseoverListener} from "./tooltipElement";
 import {booleanOptions, OptionKey, stringOptions} from "../settings/providers";
 import {createSpan} from "../util/htmlHelper";
@@ -222,6 +223,12 @@ export function prefixSymbol(
             symbol.innerHTML = `${stringOptions.get(OptionKey.checkMark)!}&nbsp;`;
         }
         symbol.style.color = data[0].display.color;
+        // A scene found only by its title may be a different scene with the same title. Keep colors of custom rules.
+        let bestQuality = Math.max(...data.flatMap(entry => entry.queries.map(query => matchQuality(query.types, queryTypes.length))))
+        if (target === Target.Scene && bestQuality < MatchQuality.High && data[0].display.color === defaultDisplay.color) {
+            symbol.style.color = "goldenrod";
+            tooltip = `${targetReadable} only matched by title<br>`;
+        }
     }
 
     // All used queries
