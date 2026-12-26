@@ -1099,6 +1099,19 @@ export async function runStashChecker() {
             }
             break;
         }
+        case "borntobebound.com":
+        case "www.borntobebound.com": {
+            // WordPress blog under /updates. Update lists and single updates show the title as a link to the
+            // update ("/updates/?p=<id>"). Titles contain runs of spaces ("...binding,     starring Rachel Adams").
+            check(Target.Scene, "h2.art-PostHeader > a[href*='?p=']", {
+                urlSelector: e => {
+                    let id = closestUrl(e)?.match(/[?&]p=(\d+)/)?.[1]
+                    return id ? `https://borntobebound.com/updates/?p=${id}` : undefined
+                },
+                titleSelector: e => e.textContent?.replace(/\s+/g, " ").trim()
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
