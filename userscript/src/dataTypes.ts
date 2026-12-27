@@ -171,6 +171,7 @@ export interface CheckOptions {
     stashIdSelector?: Selector | null;
     stashIdEndpoint?: string;
     nameSelector?: Selector | null;
+    /** Only match codes of scenes from a studio with this name, for codes that are not unique across studios */
     studioNameSelector?: Selector | null;
     titleSelector?: Selector | null;
     observe?: boolean;

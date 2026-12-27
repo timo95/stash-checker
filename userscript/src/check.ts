@@ -93,7 +93,8 @@ async function queryStash(
             break;
     }
 
-    if (target === Target.Scene && studioName) {
+    // A custom filter may already limit the studios, a second "studios_filter" would make the query invalid
+    if (target === Target.Scene && studioName && !customFilter.includes("studios_filter")) {
         filter += `,studios_filter:{name:{value:"${escapeString(studioName, method)}",modifier:INCLUDES}}`;
     }
 
@@ -158,14 +159,13 @@ async function checkElement(
     if (!displayElement) {
         return
     }
-    let studioName = studioNameSelector?.(element) ?? undefined
 
     if (urlSelector) {
         let urls = [urlSelector(element) ?? []].flat().filter(url => url)
         if (urls.length > 0) {
             for (let url of new Set(urls.map(nakedDomain))) {
                 console.debug(`URL: ${url}`);
-                await queryStash(url, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Url, customFilter, stashIdEndpoint, studioName);
+                await queryStash(url, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Url, customFilter, stashIdEndpoint);
             }
         } else {
             console.info(`No URL for ${target} found.`);
@@ -175,6 +175,7 @@ async function checkElement(
         let code = codeSelector(element);
         if (code) {
             console.debug(`Code: ${code}`);
+            let studioName = studioNameSelector?.(element) ?? undefined
             await queryStash(code, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Code, customFilter, stashIdEndpoint, studioName);
         } else {
             console.info(`No Code for ${target} found.`);
@@ -184,7 +185,7 @@ async function checkElement(
         let id = stashIdSelector(element);
         if (id) {
             console.debug(`StashId: ${id}`);
-            await queryStash(id, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.StashId, customFilter, stashIdEndpoint, studioName);
+            await queryStash(id, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.StashId, customFilter, stashIdEndpoint);
         } else {
             console.info(`No StashId for ${target} found.`);
         }
@@ -194,7 +195,7 @@ async function checkElement(
         let ignore = target === Target.Performer && (name ? ignorePerformerName(name) : true);
         if (name && !ignore) {
             console.debug(`Name: ${name}`);
-            await queryStash(name, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Name, customFilter, stashIdEndpoint, studioName);
+            await queryStash(name, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Name, customFilter, stashIdEndpoint);
         } else if (name && ignore) {
             console.info(`Ignore single name: ${name}`)
         } else {
@@ -206,7 +207,7 @@ async function checkElement(
         let ignore = target === Target.Performer && (name ? ignorePerformerName(name) : true);
         if (name && !ignore) {
             console.debug(`Alias name: ${name}`);
-            await queryStash(name, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Aliases, customFilter, stashIdEndpoint, studioName);
+            await queryStash(name, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Aliases, customFilter, stashIdEndpoint);
         } else if (name && ignore) {
             console.info(`Ignore single name alias: ${name}`)
         } else {
@@ -217,7 +218,7 @@ async function checkElement(
         let title = titleSelector(element);
         if (title) {
             console.debug(`Title: ${title}`);
-            await queryStash(title, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Title, customFilter, stashIdEndpoint, studioName);
+            await queryStash(title, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Title, customFilter, stashIdEndpoint);
         } else {
             console.info(`No Title for ${target} found.`);
         }

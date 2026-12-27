@@ -894,54 +894,33 @@ export async function runStashChecker() {
         }
         case "bondagejunkies.com":
         case "www.bondagejunkies.com": {
-            const studioName = "Bondage Junkies"
-            // Scene pages use numeric root paths (e.g. /1899); /updates is the listing page.
-            let sceneUrl = (url: string | undefined) => {
-                if (!url) return undefined
-                let parsed = new URL(url, window.location.origin)
-                return parsed.origin === window.location.origin && /^\/\d+\/?$/.test(parsed.pathname)
-                    ? parsed.href.substringBefore('?').substringBefore('#')
-                    : undefined
-            }
-            let sceneCode = (url: string | undefined) => sceneUrl(url)?.match(/\/(\d+)\/?(?:[?#]|$)/)?.[1]
-            let cardCode = (element: Element) => {
-                let headings = Array.from(document.querySelectorAll("h1.updatetitle"))
-                let nextHeading = headings.find(heading =>
-                    heading !== element && (element.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING)
-                )
-                let range = document.createRange()
-                range.selectNodeContents(document.body)
-                range.setStartAfter(element)
-                if (nextHeading) range.setEndBefore(nextHeading)
-                return range.cloneContents().textContent?.match(/#(\d+)\b/)?.[1]
-            }
-            let cardUrl = (element: Element) => {
-                let code = cardCode(element)
-                return code ? `${window.location.origin}/${code}` : undefined
-            }
-
-            if (/^\/\d+\/?$/.test(window.location.pathname)) {
-                check(Target.Scene, "h1", {
-                    urlSelector: _ => sceneUrl(currentSite()),
-                    codeSelector: _ => sceneCode(currentSite()),
-                    studioNameSelector: () => studioName
-                });
-            }
-            if (window.location.pathname.startsWith("/updates")) {
-                check(Target.Scene, "h1.updatetitle", {
-                    observe: true,
-                    displaySelector: e => cardCode(e) ? e : null,
-                    urlSelector: cardUrl,
-                    codeSelector: cardCode,
-                    studioNameSelector: () => studioName
-                });
+            // Updates have a number, which is the scene code. An update's page is "/<number>"; before there were such
+            // pages, updates were found by searching for their number ("/updates?s=<number>"), which CommunityScrapers
+            // still saves as the URL. Codes are plain numbers, so only match codes of Bondage Junkies scenes.
+            let sceneUrls = (code: string | undefined) => code
+                ? [`https://bondagejunkies.com/${code}`, `https://bondagejunkies.com/updates?s=${code}`]
+                : undefined
+            let studioNameSelector = () => "Bondage Junkies"
+            // Update pages, lists and search results: the title, next to a byliner "#2128  2026-12-18"
+            let updateCode = (e: Element) => e.parentElement?.nextElementSibling?.querySelector(".byliner")
+                ?.textContent?.match(/#(\d+)/)?.[1]
+            check(Target.Scene, "h1.updatetitle", {
+                observe: true,
+                urlSelector: e => sceneUrls(updateCode(e)),
+                codeSelector: updateCode,
+                studioNameSelector
+            });
+            // Links to update pages, e.g. "You might also like"
+            let linkCode = (e: Element) => {
+                let url = new URL(closestUrl(e) ?? "", window.location.href)
+                return url.host === window.location.host ? url.pathname.match(/^\/(\d+)\/?$/)?.[1] : undefined
             }
             check(Target.Scene, "a[href]", {
                 observe: true,
-                displaySelector: e => sceneUrl(closestUrl(e)) ? e : null,
-                urlSelector: e => sceneUrl(closestUrl(e)),
-                codeSelector: e => sceneCode(closestUrl(e)),
-                studioNameSelector: () => studioName
+                displaySelector: e => linkCode(e) ? e : null,
+                urlSelector: e => sceneUrls(linkCode(e)),
+                codeSelector: linkCode,
+                studioNameSelector
             });
             break;
         }
