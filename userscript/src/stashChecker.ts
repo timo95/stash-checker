@@ -892,6 +892,32 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "bondagejunkies.com":
+        case "www.bondagejunkies.com": {
+            // Updates have a number, which is the scene code. An update's page is "/<number>"; before there were such
+            // pages, updates were found by searching for their number ("/updates?s=<number>"), which CommunityScrapers
+            // still saves as the URL. Codes are plain numbers, so only match codes of Bondage Junkies scenes.
+            let sceneUrls = (code: string | undefined) => code
+                ? [`https://bondagejunkies.com/${code}`, `https://bondagejunkies.com/updates?s=${code}`]
+                : undefined
+            let studioNameSelector = () => "Bondage Junkies"
+            // Update pages, lists and search results: the title, next to a byliner "#2128  2026-12-18"
+            let updateCode = (e: Element) => e.parentElement?.nextElementSibling?.querySelector(".byliner")
+                ?.textContent?.match(/#(\d+)/)?.[1]
+            check(Target.Scene, "h1.updatetitle", {
+                urlSelector: e => sceneUrls(updateCode(e)),
+                codeSelector: updateCode,
+                studioNameSelector
+            });
+            // "You might also like" cards link to update pages ("/1967") and show the title
+            let linkCode = (e: Element) => closestUrl(e)?.match(/\/(\d+)\/?$/)?.[1]
+            check(Target.Scene, "a.morelike-card", {
+                urlSelector: e => sceneUrls(linkCode(e)),
+                codeSelector: linkCode,
+                studioNameSelector
+            });
+            break;
+        }
         case "network:xsiteability": {
             // Scene links may carry an extra "&user=<site>" parameter. Normalize to "/x-new/new-set.php?setid=<id>"
             let sceneUrl = (url: string | undefined) => {
