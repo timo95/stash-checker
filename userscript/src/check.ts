@@ -72,7 +72,8 @@ async function queryStash(
     target: Target,
     type: Type,
     customFilter: string,
-    stashIdEndpoint: string
+    stashIdEndpoint: string,
+    studioName?: string
 ) {
     let filter: string;
     let query: string;
@@ -90,6 +91,10 @@ async function queryStash(
         default:
             filter = `${type}:{value:"${escapeString(queryString, method)}",modifier:EQUALS}${customFilter}`;
             break;
+    }
+
+    if (target === Target.Scene && studioName) {
+        filter += `,studios_filter:{name:{value:"${escapeString(studioName, method)}",modifier:INCLUDES}}`;
     }
 
     // Build query
@@ -145,6 +150,7 @@ async function checkElement(
         stashIdSelector,
         stashIdEndpoint = `https://${window.location.host}/graphql`,
         nameSelector = firstText,
+        studioNameSelector,
         titleSelector = firstText,
     }: CheckOptions
 ) {
@@ -152,13 +158,14 @@ async function checkElement(
     if (!displayElement) {
         return
     }
+    let studioName = studioNameSelector?.(element) ?? undefined
 
     if (urlSelector) {
         let urls = [urlSelector(element) ?? []].flat().filter(url => url)
         if (urls.length > 0) {
             for (let url of new Set(urls.map(nakedDomain))) {
                 console.debug(`URL: ${url}`);
-                await queryStash(url, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Url, customFilter, stashIdEndpoint);
+                await queryStash(url, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Url, customFilter, stashIdEndpoint, studioName);
             }
         } else {
             console.info(`No URL for ${target} found.`);
@@ -168,7 +175,7 @@ async function checkElement(
         let code = codeSelector(element);
         if (code) {
             console.debug(`Code: ${code}`);
-            await queryStash(code, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Code, customFilter, stashIdEndpoint);
+            await queryStash(code, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Code, customFilter, stashIdEndpoint, studioName);
         } else {
             console.info(`No Code for ${target} found.`);
         }
@@ -177,7 +184,7 @@ async function checkElement(
         let id = stashIdSelector(element);
         if (id) {
             console.debug(`StashId: ${id}`);
-            await queryStash(id, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.StashId, customFilter, stashIdEndpoint);
+            await queryStash(id, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.StashId, customFilter, stashIdEndpoint, studioName);
         } else {
             console.info(`No StashId for ${target} found.`);
         }
@@ -187,7 +194,7 @@ async function checkElement(
         let ignore = target === Target.Performer && (name ? ignorePerformerName(name) : true);
         if (name && !ignore) {
             console.debug(`Name: ${name}`);
-            await queryStash(name, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Name, customFilter, stashIdEndpoint);
+            await queryStash(name, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Name, customFilter, stashIdEndpoint, studioName);
         } else if (name && ignore) {
             console.info(`Ignore single name: ${name}`)
         } else {
@@ -199,7 +206,7 @@ async function checkElement(
         let ignore = target === Target.Performer && (name ? ignorePerformerName(name) : true);
         if (name && !ignore) {
             console.debug(`Alias name: ${name}`);
-            await queryStash(name, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Aliases, customFilter, stashIdEndpoint);
+            await queryStash(name, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Aliases, customFilter, stashIdEndpoint, studioName);
         } else if (name && ignore) {
             console.info(`Ignore single name alias: ${name}`)
         } else {
@@ -210,7 +217,7 @@ async function checkElement(
         let title = titleSelector(element);
         if (title) {
             console.debug(`Title: ${title}`);
-            await queryStash(title, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Title, customFilter, stashIdEndpoint);
+            await queryStash(title, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Title, customFilter, stashIdEndpoint, studioName);
         } else {
             console.info(`No Title for ${target} found.`);
         }

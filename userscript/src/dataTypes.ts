@@ -171,6 +171,7 @@ export interface CheckOptions {
     stashIdSelector?: Selector | null;
     stashIdEndpoint?: string;
     nameSelector?: Selector | null;
+    studioNameSelector?: Selector | null;
     titleSelector?: Selector | null;
     observe?: boolean;
 }

@@ -892,6 +892,59 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "bondagejunkies.com":
+        case "www.bondagejunkies.com": {
+            const studioName = "Bondage Junkies"
+            // Scene pages use numeric root paths (e.g. /1899); /updates is the listing page.
+            let sceneUrl = (url: string | undefined) => {
+                if (!url) return undefined
+                let parsed = new URL(url, window.location.origin)
+                return parsed.origin === window.location.origin && /^\/\d+\/?$/.test(parsed.pathname)
+                    ? parsed.href.substringBefore('?').substringBefore('#')
+                    : undefined
+            }
+            let sceneCode = (url: string | undefined) => sceneUrl(url)?.match(/\/(\d+)\/?(?:[?#]|$)/)?.[1]
+            let cardCode = (element: Element) => {
+                let headings = Array.from(document.querySelectorAll("h1.updatetitle"))
+                let nextHeading = headings.find(heading =>
+                    heading !== element && (element.compareDocumentPosition(heading) & Node.DOCUMENT_POSITION_FOLLOWING)
+                )
+                let range = document.createRange()
+                range.selectNodeContents(document.body)
+                range.setStartAfter(element)
+                if (nextHeading) range.setEndBefore(nextHeading)
+                return range.cloneContents().textContent?.match(/#(\d+)\b/)?.[1]
+            }
+            let cardUrl = (element: Element) => {
+                let code = cardCode(element)
+                return code ? `${window.location.origin}/${code}` : undefined
+            }
+
+            if (/^\/\d+\/?$/.test(window.location.pathname)) {
+                check(Target.Scene, "h1", {
+                    urlSelector: _ => sceneUrl(currentSite()),
+                    codeSelector: _ => sceneCode(currentSite()),
+                    studioNameSelector: () => studioName
+                });
+            }
+            if (window.location.pathname.startsWith("/updates")) {
+                check(Target.Scene, "h1.updatetitle", {
+                    observe: true,
+                    displaySelector: e => cardCode(e) ? e : null,
+                    urlSelector: cardUrl,
+                    codeSelector: cardCode,
+                    studioNameSelector: () => studioName
+                });
+            }
+            check(Target.Scene, "a[href]", {
+                observe: true,
+                displaySelector: e => sceneUrl(closestUrl(e)) ? e : null,
+                urlSelector: e => sceneUrl(closestUrl(e)),
+                codeSelector: e => sceneCode(closestUrl(e)),
+                studioNameSelector: () => studioName
+            });
+            break;
+        }
         case "network:xsiteability": {
             // Scene links may carry an extra "&user=<site>" parameter. Normalize to "/x-new/new-set.php?setid=<id>"
             let sceneUrl = (url: string | undefined) => {
