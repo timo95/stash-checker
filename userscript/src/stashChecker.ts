@@ -905,19 +905,13 @@ export async function runStashChecker() {
             let updateCode = (e: Element) => e.parentElement?.nextElementSibling?.querySelector(".byliner")
                 ?.textContent?.match(/#(\d+)/)?.[1]
             check(Target.Scene, "h1.updatetitle", {
-                observe: true,
                 urlSelector: e => sceneUrls(updateCode(e)),
                 codeSelector: updateCode,
                 studioNameSelector
             });
-            // Links to update pages, e.g. "You might also like"
-            let linkCode = (e: Element) => {
-                let url = new URL(closestUrl(e) ?? "", window.location.href)
-                return url.host === window.location.host ? url.pathname.match(/^\/(\d+)\/?$/)?.[1] : undefined
-            }
-            check(Target.Scene, "a[href]", {
-                observe: true,
-                displaySelector: e => linkCode(e) ? e : null,
+            // "You might also like" cards link to update pages ("/1967") and show the title
+            let linkCode = (e: Element) => closestUrl(e)?.match(/\/(\d+)\/?$/)?.[1]
+            check(Target.Scene, "a.morelike-card", {
                 urlSelector: e => sceneUrls(linkCode(e)),
                 codeSelector: linkCode,
                 studioNameSelector
