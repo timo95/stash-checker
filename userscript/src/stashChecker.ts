@@ -1112,6 +1112,27 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "jayedwards.com":
+        case "www.jayedwards.com": {
+            // DVD sales pages ("/jev-videosales02.htm", "/bgvideosales.htm", ...) show a thumbnail per DVD, which links
+            // to its product page on commerce.surfnetcorp.com. The thumbnail's path holds the DVD's code
+            // ("videos/jev191/tn_jev19102c_jpg.jpg", "indexpics/tn_je31-02.jpg", "videos/jsv01/...", "BGvideos/BG-1.jpg").
+            // Use the code as the caption below the thumbnail shows it: "jev191", "je31", "jsv1", "jn1", "BG-1".
+            let dvdCode = (e: Element) => {
+                let match = e.querySelector("img")?.getAttribute("src")
+                    ?.match(/(?:^|\/|tn_)(jev|jsv|je|jn|bg-)(\d+)/i)
+                if (!match) return undefined
+                let series = match[1].toLowerCase() === "bg-" ? "BG-" : match[1].toLowerCase()
+                return series + parseInt(match[2])
+            }
+            check(Target.Scene, "a[href*='surfnetcorp.com/acbuild/showdetl.cfm']:has(> img)", {
+                codeSelector: dvdCode,
+                // BG DVDs show their quoted title below the code ('BG-1<br>"Overpowered"')
+                titleSelector: e => e.closest("div")?.textContent
+                    ?.match(/BG-\d+\s*"([^"]+)"/i)?.[1]?.replace(/\s+/g, " ").trim()
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
