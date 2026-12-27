@@ -4,6 +4,7 @@
 // @version 1.2.4
 // @author timo95
 // @match *://adultanime.dbsearch.net/*
+// @match *://bondagejunkies.com/*
 // @match *://borntobebound.com/*
 // @match *://closeupmall.com/*
 // @match *://coomer.st/*
@@ -39,6 +40,7 @@
 // @match *://www.animecharactersdatabase.com/*
 // @match *://www.avbase.net/*
 // @match *://www.babepedia.com/*
+// @match *://www.bondagejunkies.com/*
 // @match *://www.borntobebound.com/*
 // @match *://www.brazzers.com/*
 // @match *://www.clips4sale.com/*
@@ -3266,7 +3268,7 @@
               throw Error(`Missing implementation for method ${method}`);
             }
           }
-          async function queryStash(queryString, onload, target, type, customFilter, stashIdEndpoint) {
+          async function queryStash(queryString, onload, target, type, customFilter, stashIdEndpoint, studioName) {
             let filter;
             let query;
             let access = d => d;
@@ -3284,6 +3286,7 @@
               filter = `${type}:{value:"${escapeString(queryString, method)}",modifier:EQUALS}${customFilter}`;
               break;
             }
+            if (target === _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Scene && studioName && !customFilter.includes("studios_filter")) filter += `,studios_filter:{name:{value:"${escapeString(studioName, method)}",modifier:INCLUDES}}`;
             switch (target) {
              case _dataTypes__WEBPACK_IMPORTED_MODULE_3__.We.Scene:
               query = `findScenes(scene_filter:{${filter}}){scenes{${getDataFields(target)}}}`;
@@ -3322,7 +3325,7 @@
               (0, _request__WEBPACK_IMPORTED_MODULE_4__.E)(endpoint, query, method, true).then((data => onload(target, type, endpoint, access(data))));
             }));
           }
-          async function checkElement(target, element, customFilter, display, {displaySelector = e => e, urlSelector = e => e.closest("a")?.href, codeSelector, stashIdSelector, stashIdEndpoint = `https://${window.location.host}/graphql`, nameSelector = _utils__WEBPACK_IMPORTED_MODULE_2__.ou, titleSelector = _utils__WEBPACK_IMPORTED_MODULE_2__.ou}) {
+          async function checkElement(target, element, customFilter, display, {displaySelector = e => e, urlSelector = e => e.closest("a")?.href, codeSelector, stashIdSelector, stashIdEndpoint = `https://${window.location.host}/graphql`, nameSelector = _utils__WEBPACK_IMPORTED_MODULE_2__.ou, studioNameSelector, titleSelector = _utils__WEBPACK_IMPORTED_MODULE_2__.ou}) {
             let displayElement = displaySelector(element);
             if (!displayElement) return;
             if (urlSelector) {
@@ -3336,7 +3339,8 @@
               let code = codeSelector(element);
               if (code) {
                 void 0;
-                await queryStash(code, ((...args) => (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__.l)(displayElement, ...args, display)), target, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.ZU.Code, customFilter, stashIdEndpoint);
+                let studioName = studioNameSelector?.(element) ?? void 0;
+                await queryStash(code, ((...args) => (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__.l)(displayElement, ...args, display)), target, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.ZU.Code, customFilter, stashIdEndpoint, studioName);
               } else console.info(`No Code for ${target} found.`);
             }
             if (stashIdSelector) {
@@ -5313,6 +5317,26 @@
                 (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, ":is(.videoBlock, .videoBlock-sm) .modelName > a[href*='/models/'], .modelBlock h3 > a[href*='/models/'], div.models li > a[href*='/models/']", {
                   observe: true,
                   urlSelector: e => closestUrl(e)?.substringBefore("?")
+                });
+                break;
+              }
+
+             case "bondagejunkies.com":
+             case "www.bondagejunkies.com":
+              {
+                let sceneUrls = code => code ? [ `https://bondagejunkies.com/${code}`, `https://bondagejunkies.com/updates?s=${code}` ] : void 0;
+                let studioNameSelector = () => "Bondage Junkies";
+                let updateCode = e => e.parentElement?.nextElementSibling?.querySelector(".byliner")?.textContent?.match(/#(\d+)/)?.[1];
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "h1.updatetitle", {
+                  urlSelector: e => sceneUrls(updateCode(e)),
+                  codeSelector: updateCode,
+                  studioNameSelector
+                });
+                let linkCode = e => closestUrl(e)?.match(/\/(\d+)\/?$/)?.[1];
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a.morelike-card", {
+                  urlSelector: e => sceneUrls(linkCode(e)),
+                  codeSelector: linkCode,
+                  studioNameSelector
                 });
                 break;
               }

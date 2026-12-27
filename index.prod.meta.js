@@ -4,6 +4,7 @@
 // @version 1.2.4
 // @author timo95
 // @match *://adultanime.dbsearch.net/*
+// @match *://bondagejunkies.com/*
 // @match *://borntobebound.com/*
 // @match *://closeupmall.com/*
 // @match *://coomer.st/*
@@ -39,6 +40,7 @@
 // @match *://www.animecharactersdatabase.com/*
 // @match *://www.avbase.net/*
 // @match *://www.babepedia.com/*
+// @match *://www.bondagejunkies.com/*
 // @match *://www.borntobebound.com/*
 // @match *://www.brazzers.com/*
 // @match *://www.clips4sale.com/*
