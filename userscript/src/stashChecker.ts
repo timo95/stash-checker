@@ -1136,7 +1136,7 @@ export async function runStashChecker() {
             if (host === "commerce.surfnetcorp.com") {
                 // The shop hosts other stores, too. Product pages ("/acbuild/showdetl.cfm?...&Product_ID=2912...") show
                 // the code in red at the top right, and the title before "Starring:".
-                if (!document.title.startsWith("Jay Edwards") || !new URL(currentSite()).pathname.endsWith("/showdetl.cfm")) break
+                if (!document.title.startsWith("Jay Edwards") || !window.location.pathname.endsWith("/showdetl.cfm")) break
                 let productCodes = (e: Element) => {
                     let match = e.textContent?.trim().match(/^(jev|jsv|je|jn|bg-?)(\d+)$/i)
                     return match ? dvdCodes(match[1], match[2]) : []
