@@ -1113,20 +1113,72 @@ export async function runStashChecker() {
             break;
         }
         case "jayedwards.com":
-        case "www.jayedwards.com": {
-            // DVD sales pages ("/jev-videosales02.htm", "/bgvideosales.htm", ...) show a thumbnail per DVD, which links
-            // to its product page on commerce.surfnetcorp.com. The thumbnail's path holds the DVD's code
-            // ("videos/jev191/tn_jev19102c_jpg.jpg", "indexpics/tn_je31-02.jpg", "videos/jsv01/...", "BGvideos/BG-1.jpg").
-            // Use the code as the caption below the thumbnail shows it: "jev191", "je31", "jsv1", "jn1", "BG-1".
-            let dvdCode = (e: Element) => {
-                let match = e.querySelector("img")?.getAttribute("src")
-                    ?.match(/(?:^|\/|tn_)(jev|jsv|je|jn|bg-)(\d+)/i)
-                if (!match) return undefined
-                let series = match[1].toLowerCase() === "bg-" ? "BG-" : match[1].toLowerCase()
-                return series + parseInt(match[2])
+        case "www.jayedwards.com":
+        case "commerce.surfnetcorp.com": {
+            // Jay Edwards DVDs have codes like "jev191", "je31", "jsv1", "jn1" and "BG-1". BG codes are written "BG-1" on
+            // jayedwards.com and "bg1" in the shop, so look them up both ways.
+            let dvdCodes = (series: string, number: string) => {
+                let code = series.toLowerCase().replace("-", "") + parseInt(number)
+                return code.startsWith("bg") ? [code, code.replace("bg", "BG-")] : [code]
             }
-            check(Target.Scene, "a[href*='surfnetcorp.com/acbuild/showdetl.cfm']:has(> img)", {
-                codeSelector: dvdCode,
+            let checkDvd = (selector: string, codes: (e: Element) => string[], options: CheckOptions) => {
+                check(Target.Scene, selector, {...options, codeSelector: e => codes(e)[0]})
+                // Look up the other spelling of a BG code on its own, the indicator merges both results
+                check(Target.Scene, selector, {
+                    ...options,
+                    displaySelector: e => codes(e)[1] ? (options.displaySelector?.(e) ?? e) : null,
+                    codeSelector: e => codes(e)[1],
+                    urlSelector: () => undefined,
+                    titleSelector: () => undefined
+                })
+            }
+
+            if (host === "commerce.surfnetcorp.com") {
+                // The shop hosts other stores, too. Product pages ("/acbuild/showdetl.cfm?...&Product_ID=2912...") show
+                // the code in red at the top right, and the title before "Starring:".
+                if (!document.title.startsWith("Jay Edwards") || !new URL(currentSite()).pathname.endsWith("/showdetl.cfm")) break
+                let productCodes = (e: Element) => {
+                    let match = e.textContent?.trim().match(/^(jev|jsv|je|jn|bg-?)(\d+)$/i)
+                    return match ? dvdCodes(match[1], match[2]) : []
+                }
+                checkDvd("p[align='right'] strong > font", productCodes, {
+                    displaySelector: e => productCodes(e).length ? e : null,
+                    urlSelector: currentSite,
+                    titleSelector: _ => Array.from(document.querySelectorAll("font[size='5']"))
+                        .find(f => f.nextElementSibling?.textContent?.includes("Starring:"))
+                        ?.textContent?.replace(/\s+/g, " ").trim()
+                });
+                break
+            }
+
+            // DVD sales pages ("/jev-videosales02.htm", "/bgvideosales.htm", ...) show a thumbnail per DVD, which links
+            // to its product page. The thumbnail's path holds the code ("videos/jev191/tn_jev19102c_jpg.jpg",
+            // "indexpics/tn_je31-02.jpg", "videos/jsv01/...", "BGvideos/BG-1.jpg").
+            let thumbnailCodes = (e: Element) => {
+                let match = e.querySelector("img")?.getAttribute("src")?.match(/(?:^|\/|tn_)(jev|jsv|je|jn|bg-)(\d+)/i)
+                return match ? dvdCodes(match[1], match[2]) : []
+            }
+            // The thumbnail has no text for the indicator. Show it at the code in the caption, which follows the
+            // thumbnail: in the next table row ("jev191<br>layla rivera"), or below it ('BG-1<br>"Overpowered"').
+            // A caption may be split into elements ("j<font>e63</font>"), so also look at short parents of the text.
+            let caption = (e: Element) => {
+                let code = thumbnailCodes(e)[0]
+                if (!code) return null
+                let pattern = new RegExp(`(?:^|[^a-z0-9])${code.replace(/^bg/, "bg-?")}(?![0-9])`, "i")
+                let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+                walker.currentNode = e
+                while (walker.nextNode()) {
+                    let text = walker.currentNode.textContent ?? ""
+                    let parent = walker.currentNode.parentElement
+                    if (text.isBlank()) continue
+                    if (pattern.test(text)) return parent
+                    let parentText = parent?.textContent ?? ""
+                    if (parentText.length < 100 && pattern.test(parentText)) return parent
+                }
+                return null
+            }
+            checkDvd("a[href*='surfnetcorp.com/acbuild/showdetl.cfm']:has(> img)", thumbnailCodes, {
+                displaySelector: caption,
                 // BG DVDs show their quoted title below the code ('BG-1<br>"Overpowered"')
                 titleSelector: e => e.closest("div")?.textContent
                     ?.match(/BG-\d+\s*"([^"]+)"/i)?.[1]?.replace(/\s+/g, " ").trim()

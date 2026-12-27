@@ -18,6 +18,7 @@ export default {
         "*://adultanime.dbsearch.net/*",
         "*://borntobebound.com/*",
         "*://closeupmall.com/*",
+        "*://commerce.surfnetcorp.com/acbuild/*",
         "*://coomer.st/*",
         "*://erommdtube.com/*",
         "*://duga.jp/*",
