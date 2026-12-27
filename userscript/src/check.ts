@@ -72,7 +72,8 @@ async function queryStash(
     target: Target,
     type: Type,
     customFilter: string,
-    stashIdEndpoint: string
+    stashIdEndpoint: string,
+    studioName?: string
 ) {
     let filter: string;
     let query: string;
@@ -90,6 +91,11 @@ async function queryStash(
         default:
             filter = `${type}:{value:"${escapeString(queryString, method)}",modifier:EQUALS}${customFilter}`;
             break;
+    }
+
+    // A custom filter may already limit the studios, a second "studios_filter" would make the query invalid
+    if (target === Target.Scene && studioName && !customFilter.includes("studios_filter")) {
+        filter += `,studios_filter:{name:{value:"${escapeString(studioName, method)}",modifier:INCLUDES}}`;
     }
 
     // Build query
@@ -145,6 +151,7 @@ async function checkElement(
         stashIdSelector,
         stashIdEndpoint = `https://${window.location.host}/graphql`,
         nameSelector = firstText,
+        studioNameSelector,
         titleSelector = firstText,
     }: CheckOptions
 ) {
@@ -168,7 +175,8 @@ async function checkElement(
         let code = codeSelector(element);
         if (code) {
             console.debug(`Code: ${code}`);
-            await queryStash(code, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Code, customFilter, stashIdEndpoint);
+            let studioName = studioNameSelector?.(element) ?? undefined
+            await queryStash(code, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Code, customFilter, stashIdEndpoint, studioName);
         } else {
             console.info(`No Code for ${target} found.`);
         }

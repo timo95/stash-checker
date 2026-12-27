@@ -171,6 +171,11 @@ export interface CheckOptions {
     stashIdSelector?: Selector | null;
     stashIdEndpoint?: string;
     nameSelector?: Selector | null;
+    /**
+     * Only for scene codes: limits the code query to scenes whose studio name contains this name, for sites whose
+     * codes are not unique across studios. URL, title and other queries are not limited.
+     */
+    studioNameSelector?: Selector | null;
     titleSelector?: Selector | null;
     observe?: boolean;
 }

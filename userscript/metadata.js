@@ -16,6 +16,7 @@ export default {
     downloadURL: packageJson.repository.url + "/releases/latest/download/index.prod.user.js",
     match: [
         "*://adultanime.dbsearch.net/*",
+        "*://bondagejunkies.com/*",
         "*://borntobebound.com/*",
         "*://closeupmall.com/*",
         "*://coomer.st/*",
@@ -51,6 +52,7 @@ export default {
         "*://www.animecharactersdatabase.com/*",
         "*://www.avbase.net/*",
         "*://www.babepedia.com/*",
+        "*://www.bondagejunkies.com/*",
         "*://www.borntobebound.com/*",
         "*://www.brazzers.com/*",
         "*://www.clips4sale.com/*",
