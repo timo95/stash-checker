@@ -165,10 +165,12 @@ async function checkElement(
         }
     }
     if (codeSelector) {
-        let code = codeSelector(element);
-        if (code) {
-            console.debug(`Code: ${code}`);
-            await queryStash(code, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Code, customFilter, stashIdEndpoint);
+        let codes = [codeSelector(element) ?? []].flat().filter(code => code)
+        if (codes.length > 0) {
+            for (let code of new Set(codes)) {
+                console.debug(`Code: ${code}`);
+                await queryStash(code, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Code, customFilter, stashIdEndpoint);
+            }
         } else {
             console.info(`No Code for ${target} found.`);
         }

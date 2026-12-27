@@ -1121,18 +1121,6 @@ export async function runStashChecker() {
                 let code = series.toLowerCase().replace("-", "") + parseInt(number)
                 return code.startsWith("bg") ? [code, code.replace("bg", "BG-")] : [code]
             }
-            let checkDvd = (selector: string, codes: (e: Element) => string[], options: CheckOptions) => {
-                check(Target.Scene, selector, {...options, codeSelector: e => codes(e)[0]})
-                // Look up the other spelling of a BG code on its own, the indicator merges both results
-                check(Target.Scene, selector, {
-                    ...options,
-                    displaySelector: e => codes(e)[1] ? (options.displaySelector?.(e) ?? e) : null,
-                    codeSelector: e => codes(e)[1],
-                    urlSelector: () => undefined,
-                    titleSelector: () => undefined
-                })
-            }
-
             if (host === "commerce.surfnetcorp.com") {
                 // The shop hosts other stores, too. Product pages ("/acbuild/showdetl.cfm?...&Product_ID=2912...") show
                 // the code in red at the top right, and the title before "Starring:".
@@ -1141,8 +1129,9 @@ export async function runStashChecker() {
                     let match = e.textContent?.trim().match(/^(jev|jsv|je|jn|bg-?)(\d+)$/i)
                     return match ? dvdCodes(match[1], match[2]) : []
                 }
-                checkDvd("p[align='right'] strong > font", productCodes, {
+                check(Target.Scene, "p[align='right'] strong > font", {
                     displaySelector: e => productCodes(e).length ? e : null,
+                    codeSelector: productCodes,
                     urlSelector: currentSite,
                     titleSelector: _ => Array.from(document.querySelectorAll("font[size='5']"))
                         .find(f => f.nextElementSibling?.textContent?.includes("Starring:"))
@@ -1177,8 +1166,9 @@ export async function runStashChecker() {
                 }
                 return null
             }
-            checkDvd("a[href*='surfnetcorp.com/acbuild/showdetl.cfm']:has(> img)", thumbnailCodes, {
+            check(Target.Scene, "a[href*='surfnetcorp.com/acbuild/showdetl.cfm']:has(> img)", {
                 displaySelector: caption,
+                codeSelector: thumbnailCodes,
                 // BG DVDs show their quoted title below the code ('BG-1<br>"Overpowered"')
                 titleSelector: e => e.closest("div")?.textContent
                     ?.match(/BG-\d+\s*"([^"]+)"/i)?.[1]?.replace(/\s+/g, " ").trim()

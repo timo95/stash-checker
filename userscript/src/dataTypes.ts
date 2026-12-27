@@ -167,7 +167,7 @@ export type MultiSelector = (e: Element) => null | undefined | string | string[]
 export interface CheckOptions {
     displaySelector?: (e: Element) => Node | null | undefined;
     urlSelector?: MultiSelector | null;
-    codeSelector?: Selector | null;
+    codeSelector?: MultiSelector | null;
     stashIdSelector?: Selector | null;
     stashIdEndpoint?: string;
     nameSelector?: Selector | null;
