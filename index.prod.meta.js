@@ -7,6 +7,7 @@
 // @match *://bondagejunkies.com/*
 // @match *://borntobebound.com/*
 // @match *://closeupmall.com/*
+// @match *://commerce.surfnetcorp.com/acbuild/*
 // @match *://coomer.st/*
 // @match *://erommdtube.com/*
 // @match *://duga.jp/*
@@ -20,6 +21,7 @@
 // @match *://hobby.porn/*
 // @match *://houseofgord.com/*
 // @match *://javdb.com/*
+// @match *://jayedwards.com/*
 // @match *://javstash.org/*
 // @match *://kemono.cr/*
 // @match *://megamalldownloads.com/*
@@ -55,6 +57,7 @@
 // @match *://www.indexxx.com/*
 // @match *://www.iwara.tv/*
 // @match *://www.javlibrary.com/*
+// @match *://www.jayedwards.com/*
 // @match *://www.manyvids.com/*
 // @match *://www.megamalldownloads.com/*
 // @match *://www.minnano-av.com/*

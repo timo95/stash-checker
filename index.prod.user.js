@@ -7,6 +7,7 @@
 // @match *://bondagejunkies.com/*
 // @match *://borntobebound.com/*
 // @match *://closeupmall.com/*
+// @match *://commerce.surfnetcorp.com/acbuild/*
 // @match *://coomer.st/*
 // @match *://erommdtube.com/*
 // @match *://duga.jp/*
@@ -20,6 +21,7 @@
 // @match *://hobby.porn/*
 // @match *://houseofgord.com/*
 // @match *://javdb.com/*
+// @match *://jayedwards.com/*
 // @match *://javstash.org/*
 // @match *://kemono.cr/*
 // @match *://megamalldownloads.com/*
@@ -55,6 +57,7 @@
 // @match *://www.indexxx.com/*
 // @match *://www.iwara.tv/*
 // @match *://www.javlibrary.com/*
+// @match *://www.jayedwards.com/*
 // @match *://www.manyvids.com/*
 // @match *://www.megamalldownloads.com/*
 // @match *://www.minnano-av.com/*
@@ -3336,11 +3339,13 @@
               } else console.info(`No URL for ${target} found.`);
             }
             if (codeSelector) {
-              let code = codeSelector(element);
-              if (code) {
-                void 0;
+              let codes = [ codeSelector(element) ?? [] ].flat().filter((code => code));
+              if (codes.length > 0) {
                 let studioName = studioNameSelector?.(element) ?? void 0;
-                await queryStash(code, ((...args) => (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__.l)(displayElement, ...args, display)), target, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.ZU.Code, customFilter, stashIdEndpoint, studioName);
+                for (let code of new Set(codes)) {
+                  void 0;
+                  await queryStash(code, ((...args) => (0, _tooltip_tooltip__WEBPACK_IMPORTED_MODULE_0__.l)(displayElement, ...args, display)), target, _dataTypes__WEBPACK_IMPORTED_MODULE_3__.ZU.Code, customFilter, stashIdEndpoint, studioName);
+                }
               } else console.info(`No Code for ${target} found.`);
             }
             if (stashIdSelector) {
@@ -5523,6 +5528,56 @@
                 titleSelector: e => e.textContent?.replace(/\s+/g, " ").trim()
               });
               break;
+
+             case "jayedwards.com":
+             case "www.jayedwards.com":
+             case "commerce.surfnetcorp.com":
+              {
+                let dvdCodes = (series, number) => {
+                  let code = series.toLowerCase().replace("-", "") + parseInt(number);
+                  return code.startsWith("bg") ? [ code, code.replace("bg", "BG-") ] : [ code ];
+                };
+                if (host === "commerce.surfnetcorp.com") {
+                  if (!document.title.startsWith("Jay Edwards") || !window.location.pathname.endsWith("/showdetl.cfm")) break;
+                  let productCodes = e => {
+                    let match = e.textContent?.trim().match(/^(jev|jsv|je|jn|bg-?)(\d+)$/i);
+                    return match ? dvdCodes(match[1], match[2]) : [];
+                  };
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "p[align='right'] strong > font", {
+                    displaySelector: e => productCodes(e).length ? e : null,
+                    codeSelector: productCodes,
+                    urlSelector: currentSite,
+                    titleSelector: _ => Array.from(document.querySelectorAll("font[size='5']")).find((f => f.nextElementSibling?.textContent?.includes("Starring:")))?.textContent?.replace(/\s+/g, " ").trim()
+                  });
+                  break;
+                }
+                let thumbnailCodes = e => {
+                  let match = e.querySelector("img")?.getAttribute("src")?.match(/(?:^|\/|tn_)(jev|jsv|je|jn|bg-)(\d+)/i);
+                  return match ? dvdCodes(match[1], match[2]) : [];
+                };
+                let caption = e => {
+                  let code = thumbnailCodes(e)[0];
+                  if (!code) return null;
+                  let pattern = new RegExp(`(?:^|[^a-z0-9])${code.replace(/^bg/, "bg-?")}(?![0-9])`, "i");
+                  let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+                  walker.currentNode = e;
+                  while (walker.nextNode()) {
+                    let text = walker.currentNode.textContent ?? "";
+                    let parent = walker.currentNode.parentElement;
+                    if (text.isBlank()) continue;
+                    if (pattern.test(text)) return parent;
+                    let parentText = parent?.textContent ?? "";
+                    if (parentText.length < 100 && pattern.test(parentText)) return parent;
+                  }
+                  return null;
+                };
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "a[href*='surfnetcorp.com/acbuild/showdetl.cfm']:has(> img)", {
+                  displaySelector: caption,
+                  codeSelector: thumbnailCodes,
+                  titleSelector: e => e.closest("div")?.textContent?.match(/BG-\d+\s*"([^"]+)"/i)?.[1]?.replace(/\s+/g, " ").trim()
+                });
+                break;
+              }
 
              default:
               console.warn("No configuration for website found.");
