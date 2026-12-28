@@ -1138,6 +1138,69 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "jayedwards.com":
+        case "www.jayedwards.com":
+        case "commerce.surfnetcorp.com": {
+            // Jay Edwards DVDs have codes like "jev191", "je31", "jsv1", "jn1" and "BG-1". BG codes are written "BG-1" on
+            // jayedwards.com and "bg1" in the shop, so look them up both ways.
+            let dvdCodes = (series: string, number: string) => {
+                let code = series.toLowerCase().replace("-", "") + parseInt(number)
+                return code.startsWith("bg") ? [code, code.replace("bg", "BG-")] : [code]
+            }
+            if (host === "commerce.surfnetcorp.com") {
+                // The shop hosts other stores, too. Product pages ("/acbuild/showdetl.cfm?...&Product_ID=2912...") show
+                // the code in red at the top right, and the title before "Starring:".
+                if (!document.title.startsWith("Jay Edwards") || !window.location.pathname.endsWith("/showdetl.cfm")) break
+                let productCodes = (e: Element) => {
+                    let match = e.textContent?.trim().match(/^(jev|jsv|je|jn|bg-?)(\d+)$/i)
+                    return match ? dvdCodes(match[1], match[2]) : []
+                }
+                check(Target.Scene, "p[align='right'] strong > font", {
+                    displaySelector: e => productCodes(e).length ? e : null,
+                    codeSelector: productCodes,
+                    urlSelector: currentSite,
+                    titleSelector: _ => Array.from(document.querySelectorAll("font[size='5']"))
+                        .find(f => f.nextElementSibling?.textContent?.includes("Starring:"))
+                        ?.textContent?.replace(/\s+/g, " ").trim()
+                });
+                break
+            }
+
+            // DVD sales pages ("/jev-videosales02.htm", "/bgvideosales.htm", ...) show a thumbnail per DVD, which links
+            // to its product page. The thumbnail's path holds the code ("videos/jev191/tn_jev19102c_jpg.jpg",
+            // "indexpics/tn_je31-02.jpg", "videos/jsv01/...", "BGvideos/BG-1.jpg").
+            let thumbnailCodes = (e: Element) => {
+                let match = e.querySelector("img")?.getAttribute("src")?.match(/(?:^|\/|tn_)(jev|jsv|je|jn|bg-)(\d+)/i)
+                return match ? dvdCodes(match[1], match[2]) : []
+            }
+            // The thumbnail has no text for the indicator. Show it at the code in the caption, which follows the
+            // thumbnail: in the next table row ("jev191<br>layla rivera"), or below it ('BG-1<br>"Overpowered"').
+            // A caption may be split into elements ("j<font>e63</font>"), so also look at short parents of the text.
+            let caption = (e: Element) => {
+                let code = thumbnailCodes(e)[0]
+                if (!code) return null
+                let pattern = new RegExp(`(?:^|[^a-z0-9])${code.replace(/^bg/, "bg-?")}(?![0-9])`, "i")
+                let walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT)
+                walker.currentNode = e
+                while (walker.nextNode()) {
+                    let text = walker.currentNode.textContent ?? ""
+                    let parent = walker.currentNode.parentElement
+                    if (text.isBlank()) continue
+                    if (pattern.test(text)) return parent
+                    let parentText = parent?.textContent ?? ""
+                    if (parentText.length < 100 && pattern.test(parentText)) return parent
+                }
+                return null
+            }
+            check(Target.Scene, "a[href*='surfnetcorp.com/acbuild/showdetl.cfm']:has(> img)", {
+                displaySelector: caption,
+                codeSelector: thumbnailCodes,
+                // BG DVDs show their quoted title below the code ('BG-1<br>"Overpowered"')
+                titleSelector: e => e.closest("div")?.textContent
+                    ?.match(/BG-\d+\s*"([^"]+)"/i)?.[1]?.replace(/\s+/g, " ").trim()
+            });
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;

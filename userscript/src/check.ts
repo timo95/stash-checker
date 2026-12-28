@@ -172,11 +172,13 @@ async function checkElement(
         }
     }
     if (codeSelector) {
-        let code = codeSelector(element);
-        if (code) {
-            console.debug(`Code: ${code}`);
+        let codes = [codeSelector(element) ?? []].flat().filter(code => code)
+        if (codes.length > 0) {
             let studioName = studioNameSelector?.(element) ?? undefined
-            await queryStash(code, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Code, customFilter, stashIdEndpoint, studioName);
+            for (let code of new Set(codes)) {
+                console.debug(`Code: ${code}`);
+                await queryStash(code, (...args) => prefixSymbol(displayElement!, ...args, display), target, Type.Code, customFilter, stashIdEndpoint, studioName);
+            }
         } else {
             console.info(`No Code for ${target} found.`);
         }

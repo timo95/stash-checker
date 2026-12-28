@@ -1,6 +1,7 @@
 
 ## [WIP]
 
+- Add Jay Edwards
 - Add Bondage Junkies
 - Add Born to Be Bound
 - Show scenes only matched by title with a yellow check mark
