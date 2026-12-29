@@ -4,6 +4,7 @@
 // @version 1.2.4
 // @author timo95
 // @match *://adultanime.dbsearch.net/*
+// @match *://bondagecafe.com/*
 // @match *://bondagejunkies.com/*
 // @match *://borntobebound.com/*
 // @match *://closeupmall.com/*
@@ -22,6 +23,7 @@
 // @match *://houseofgord.com/*
 // @match *://javdb.com/*
 // @match *://jayedwards.com/*
+// @match *://jimweathersarchives.com/*
 // @match *://javstash.org/*
 // @match *://kemono.cr/*
 // @match *://megamalldownloads.com/*
@@ -42,6 +44,7 @@
 // @match *://www.animecharactersdatabase.com/*
 // @match *://www.avbase.net/*
 // @match *://www.babepedia.com/*
+// @match *://www.bondagecafe.com/*
 // @match *://www.bondagejunkies.com/*
 // @match *://www.borntobebound.com/*
 // @match *://www.brazzers.com/*
@@ -58,6 +61,7 @@
 // @match *://www.iwara.tv/*
 // @match *://www.javlibrary.com/*
 // @match *://www.jayedwards.com/*
+// @match *://www.jimweathersarchives.com/*
 // @match *://www.manyvids.com/*
 // @match *://www.megamalldownloads.com/*
 // @match *://www.minnano-av.com/*

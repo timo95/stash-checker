@@ -4,6 +4,7 @@
 // @version 1.2.4
 // @author timo95
 // @match *://adultanime.dbsearch.net/*
+// @match *://bondagecafe.com/*
 // @match *://bondagejunkies.com/*
 // @match *://borntobebound.com/*
 // @match *://closeupmall.com/*
@@ -22,6 +23,7 @@
 // @match *://houseofgord.com/*
 // @match *://javdb.com/*
 // @match *://jayedwards.com/*
+// @match *://jimweathersarchives.com/*
 // @match *://javstash.org/*
 // @match *://kemono.cr/*
 // @match *://megamalldownloads.com/*
@@ -42,6 +44,7 @@
 // @match *://www.animecharactersdatabase.com/*
 // @match *://www.avbase.net/*
 // @match *://www.babepedia.com/*
+// @match *://www.bondagecafe.com/*
 // @match *://www.bondagejunkies.com/*
 // @match *://www.borntobebound.com/*
 // @match *://www.brazzers.com/*
@@ -58,6 +61,7 @@
 // @match *://www.iwara.tv/*
 // @match *://www.javlibrary.com/*
 // @match *://www.jayedwards.com/*
+// @match *://www.jimweathersarchives.com/*
 // @match *://www.manyvids.com/*
 // @match *://www.megamalldownloads.com/*
 // @match *://www.minnano-av.com/*
@@ -5580,6 +5584,59 @@
                   codeSelector: thumbnailCodes,
                   titleSelector: e => e.closest("div")?.textContent?.match(/BG-\d+\s*"([^"]+)"/i)?.[1]?.replace(/\s+/g, " ").trim()
                 });
+                break;
+              }
+
+             case "bondagecafe.com":
+             case "www.bondagecafe.com":
+             case "jimweathersarchives.com":
+             case "www.jimweathersarchives.com":
+              {
+                let codePrefix = /^(?:updated:\s*)?([a-z]+-?\d+(?:-\d+)?)\s*(?::|-\s)\s*/i;
+                let titleCode = e => e.textContent?.trim().match(codePrefix)?.[1];
+                if (host.endsWith("bondagecafe.com")) {
+                  let sceneTitle = e => e.textContent?.trim().replace(codePrefix, "");
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".update_block span.update_title", {
+                    urlSelector: e => e.closest(".update_block")?.querySelector("a[href*='/updates/']")?.href ?? (window.location.pathname.startsWith("/updates/") ? currentSite().substringBefore("?") : void 0),
+                    codeSelector: titleCode,
+                    titleSelector: sceneTitle
+                  });
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".updateItem h4 > a[href*='/updates/']", {
+                    urlSelector: e => closestUrl(e)?.substringBefore("?"),
+                    codeSelector: titleCode,
+                    titleSelector: sceneTitle
+                  });
+                  if (window.location.pathname.startsWith("/models/") && !window.location.pathname.endsWith("/models.html")) (0, 
+                  _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "h2.title:has(> a[href*='/models/models.html'])", {
+                    urlSelector: _ => currentSite().substringBefore("?"),
+                    nameSelector: e => e.lastChild?.textContent?.replace(/^\s*\/\s*/, "").trim()
+                  });
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, ".tour_update_models > a[href*='/models/'], .model > p > a[href*='/models/']", {
+                    urlSelector: e => closestUrl(e)?.substringBefore("?")
+                  });
+                } else {
+                  let sceneUrls = url => {
+                    let base = url?.substringBefore("?").substringBefore("#").match(/^(.*\/store\/scenes\/.+?)(?:_[a-z]+)?\.html$/)?.[1];
+                    return base ? [ `${base}.html`, `${base}_vids.html` ] : void 0;
+                  };
+                  if (window.location.pathname.startsWith("/store/scenes/")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, "div.title_bar > span", {
+                    urlSelector: _ => sceneUrls(currentSite()),
+                    codeSelector: titleCode,
+                    titleSelector: null
+                  }); else if (window.location.pathname.startsWith("/store/models/")) (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "div.title_bar > span.title_bar_hilite", {
+                    urlSelector: _ => currentSite().substringBefore("?")
+                  });
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Scene, ".update_details > a[href*='/store/scenes/']:not(:has(img))", {
+                    observe: true,
+                    urlSelector: e => sceneUrls(closestUrl(e)),
+                    codeSelector: titleCode,
+                    titleSelector: null
+                  });
+                  (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, ".update_details .update_models > a[href*='/store/models/']", {
+                    observe: true,
+                    urlSelector: e => closestUrl(e)?.substringBefore("?")
+                  });
+                }
                 break;
               }
 
