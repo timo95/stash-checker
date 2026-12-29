@@ -5294,6 +5294,10 @@
                   observe: true,
                   urlSelector: e => sceneUrl(closestUrl(e))
                 });
+                (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "div.update_details > a[href*='sets.php?id=']:not(:has(img))", {
+                  observe: true,
+                  urlSelector: e => performerUrl(closestUrl(e))
+                });
                 (0, _check__WEBPACK_IMPORTED_MODULE_0__.z)(_dataTypes__WEBPACK_IMPORTED_MODULE_1__.We.Performer, "span.update_models > a[href*='sets.php?id=']", {
                   observe: true,
                   urlSelector: e => performerUrl(closestUrl(e))
