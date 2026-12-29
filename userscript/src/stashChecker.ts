@@ -854,6 +854,11 @@ export async function runStashChecker() {
                 observe: true,
                 urlSelector: e => sceneUrl(closestUrl(e))
             });
+            // Performer cards on the performer list ("/trial/sets.php", also filtered, e.g. "?sw=o&s=n")
+            check(Target.Performer, "div.update_details > a[href*='sets.php?id=']:not(:has(img))", {
+                observe: true,
+                urlSelector: e => performerUrl(closestUrl(e))
+            });
             check(Target.Performer, "span.update_models > a[href*='sets.php?id=']", {
                 observe: true,
                 urlSelector: e => performerUrl(closestUrl(e))
