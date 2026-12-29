@@ -1206,6 +1206,73 @@ export async function runStashChecker() {
             });
             break;
         }
+        case "bondagecafe.com":
+        case "www.bondagecafe.com":
+        case "jimweathersarchives.com":
+        case "www.jimweathersarchives.com": {
+            // Jim Weathers' members site and store share their updates. Titles start with the update's code, which is
+            // "wmbcv-1296", "wmbc20040731-1" or "jwv0025", followed by ": <title>" on Bondage Cafe and " - <performer>"
+            // in the store. Re-releases start with "Updated: ". Updates without a number, like "interview: Christina
+            // Carter", have no code.
+            let codePrefix = /^(?:updated:\s*)?([a-z]+-?\d+(?:-\d+)?)\s*(?::|-\s)\s*/i
+            let titleCode = (e: Element) => e.textContent?.trim().match(codePrefix)?.[1]
+            if (host.endsWith("bondagecafe.com")) {
+                let sceneTitle = (e: Element) => e.textContent?.trim().replace(codePrefix, "")
+                // Update pages show one update block, performer pages one per update. Their links lead to the update.
+                check(Target.Scene, ".update_block span.update_title", {
+                    urlSelector: e => e.closest(".update_block")?.querySelector<HTMLAnchorElement>("a[href*='/updates/']")?.href
+                        ?? (window.location.pathname.startsWith("/updates/") ? currentSite().substringBefore('?') : undefined),
+                    codeSelector: titleCode,
+                    titleSelector: sceneTitle
+                });
+                // Update cards on the front page and update lists
+                check(Target.Scene, ".updateItem h4 > a[href*='/updates/']", {
+                    urlSelector: e => closestUrl(e)?.substringBefore('?'),
+                    codeSelector: titleCode,
+                    titleSelector: sceneTitle
+                });
+                if (window.location.pathname.startsWith("/models/") && !window.location.pathname.endsWith("/models.html")) {
+                    check(Target.Performer, "h2.title:has(> a[href*='/models/models.html'])", {
+                        urlSelector: _ => currentSite().substringBefore('?'),
+                        nameSelector: e => e.lastChild?.textContent?.replace(/^\s*\/\s*/, "").trim()
+                    });
+                }
+                // Performer links on update cards and pages, and the performer list
+                check(Target.Performer, ".tour_update_models > a[href*='/models/'], .model > p > a[href*='/models/']", {
+                    urlSelector: e => closestUrl(e)?.substringBefore('?')
+                });
+            } else {
+                // Store pages of an update are "<name>.html", "<name>_vids.html", "<name>_highres.html" and
+                // "<name>_caps.html". Titles hold the performer rather than a title, so only match by code and URL.
+                let sceneUrls = (url: string | undefined) => {
+                    let base = url?.substringBefore('?').substringBefore('#').match(/^(.*\/store\/scenes\/.+?)(?:_[a-z]+)?\.html$/)?.[1]
+                    return base ? [`${base}.html`, `${base}_vids.html`] : undefined
+                }
+                if (window.location.pathname.startsWith("/store/scenes/")) {
+                    check(Target.Scene, "div.title_bar > span", {
+                        urlSelector: _ => sceneUrls(currentSite()),
+                        codeSelector: titleCode,
+                        titleSelector: null
+                    });
+                } else if (window.location.pathname.startsWith("/store/models/")) {
+                    check(Target.Performer, "div.title_bar > span.title_bar_hilite", {
+                        urlSelector: _ => currentSite().substringBefore('?')
+                    });
+                }
+                // Update cards on category, search, performer and update pages
+                check(Target.Scene, ".update_details > a[href*='/store/scenes/']:not(:has(img))", {
+                    observe: true,
+                    urlSelector: e => sceneUrls(closestUrl(e)),
+                    codeSelector: titleCode,
+                    titleSelector: null
+                });
+                check(Target.Performer, ".update_details .update_models > a[href*='/store/models/']", {
+                    observe: true,
+                    urlSelector: e => closestUrl(e)?.substringBefore('?')
+                });
+            }
+            break;
+        }
         default:
             console.warn("No configuration for website found.");
             break;
