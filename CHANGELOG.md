@@ -1,6 +1,7 @@
 
 ## [WIP]
 
+- Add Bondage Cafe and Jim Weathers Archives
 - Add Jay Edwards
 - Add Bondage Junkies
 - Add Born to Be Bound
